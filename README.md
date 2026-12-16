@@ -20,8 +20,8 @@ kelak dibangun di atas akses dan dokumentasi resmi.
 | 4 | Minimarket (supplier, pembelian, persediaan, POS) | **Selesai & terverifikasi** |
 | 5 | LPG 3 kg (registrasi, OCR, verifikasi, kuota) | **Selesai & terverifikasi** |
 | 6 | LPG 3 kg (distribusi, stok, koreksi) | **Selesai & terverifikasi** |
-| 7 | Pupuk bersubsidi (petani, alokasi, penebusan) | Belum |
-| 8 | Portal masyarakat | Belum |
+| 7 | Pupuk bersubsidi (petani, alokasi, penebusan) | **Selesai & terverifikasi** |
+| 8 | Portal masyarakat | **Selesai & terverifikasi** |
 | 9 | Keuangan, akuntansi, laporan | Belum |
 | 10 | Pengujian menyeluruh, audit keamanan, deployment | Belum |
 

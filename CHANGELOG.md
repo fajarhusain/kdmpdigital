@@ -2,6 +2,38 @@
 
 Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 
+## [Tahap 8] — 2026-12-16
+
+### Ditambahkan
+- Tabel `announcements`, `complaints`, `complaint_replies`.
+- Portal publik (Blade + Tailwind, responsif): beranda, profil, layanan, katalog minimarket
+  (dari data produk), LPG (kebijakan aktif + harga), pupuk, pengumuman, kontak, login, registrasi.
+- Autentikasi portal sendiri (rate limit 5 percobaan/menit), registrasi otomatis role `masyarakat`.
+- Dashboard akun: profil & NIK tersamar, data keluarga (KK tersamar), status/riwayat LPG +
+  perkiraan tanggal berikutnya, alokasi pupuk, pengumuman, pengaduan + balasan.
+- Panel: pengumuman (terbit/tidak) dan pengaduan (balas + ubah status).
+- Aset frontend dibangun dengan Vite/Tailwind (`npm run build`).
+- Tes: halaman publik, registrasi, akun nonaktif ditolak, rate limit, isolasi pengaduan,
+  NIK tidak tampil mentah, pengumuman draf tidak publik.
+
+## [Tahap 7] — 2026-12-16
+
+### Ditambahkan
+- Tabel `farmer_groups`, `farmers`, `farmer_lands`, `commodities`, `fertilizers`,
+  `allocation_periods`, `farmer_allocations`, `fertilizer_stock_movements`,
+  `fertilizer_distributions(_items)`, `import_batches`.
+- `FarmerService`, `AllocationImportService` (pratinjau + impor CSV resmi: validasi kolom,
+  duplikasi, sumber, laporan baris gagal, batch tercatat), `RedemptionService`
+  (verifikasi petani & alokasi, sisa alokasi, stok, lock, idempotency, pembatalan),
+  `FertilizerStockService`, laporan pupuk.
+- Panel: data petani, produk & stok pupuk, alokasi (verifikasi), penebusan (buat/batalkan),
+  halaman impor CSV dengan pratinjau, laporan pupuk.
+- Uji konkurensi penebusan di MySQL.
+
+### Diverifikasi
+- `php artisan test`: 94 lulus (299 assertion) sebelum tahap 8; konkurensi pupuk: satu berhasil.
+- Impor: baris tidak valid ditolak tanpa menyimpan, baris valid tersimpan dengan batch.
+
 ## [Tahap 6] — 2026-12-16
 
 ### Ditambahkan

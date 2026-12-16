@@ -88,6 +88,20 @@ DB_CONNECTION=mysql DB_DATABASE=kdmp_concurrency php tests/Concurrency/lpg_distr
 
 Hasil: `failed: Kuota terlampaui ... | success`, distribusi 1, kuota 1, stok 4.
 
+## Tes Tahap 7 (`tests/Feature/Fertilizer`)
+
+| File | Yang diuji |
+|---|---|
+| AllocationTest (7) | Petani dari NIK + verifikasi; pratinjau menolak NIK/pupuk/tanggal invalid dan duplikat tanpa menyimpan; kolom wajib; impor menyimpan baris valid + laporan gagal + sumber; penebusan menolak alokasi belum terverifikasi/melebihi sisa; penebusan mengurangi stok & alokasi; idempotency; pembatalan mengembalikan stok & alokasi |
+
+Konkurensi penebusan: `tests/Concurrency/fertilizer_redemption_concurrency.php` (MySQL).
+
+## Tes Tahap 8 (`tests/Feature/Portal`)
+
+| File | Yang diuji |
+|---|---|
+| PortalTest (9) | Semua halaman publik; registrasi role masyarakat; akun nonaktif ditolak; rate limit login; `/akun` wajib login; NIK tersamar; pengaduan tersimpan & hanya pemilik bisa lihat; pengumuman draf tidak terbit |
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi

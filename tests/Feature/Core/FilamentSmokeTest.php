@@ -60,6 +60,18 @@ class FilamentSmokeTest extends TestCase
             '/admin/lpg-products/create',
             '/admin/lpg-distributions',
             '/admin/lpg-report-page',
+            '/admin/farmers',
+            '/admin/farmers/create',
+            '/admin/fertilizers',
+            '/admin/fertilizers/create',
+            '/admin/farmer-allocations',
+            '/admin/fertilizer-distributions',
+            '/admin/fertilizer-import-page',
+            '/admin/fertilizer-report-page',
+            '/admin/announcements',
+            '/admin/announcements/create',
+            '/admin/complaints',
+            '/admin/lpg-report-page',
         ];
 
         foreach ($pages as $page) {

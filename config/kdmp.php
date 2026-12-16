@@ -1,7 +1,9 @@
 <?php
 
 use App\Modules\Core\Providers\CoreServiceProvider;
+use App\Modules\Fertilizer\Providers\FertilizerServiceProvider;
 use App\Modules\LPG\Providers\LpgServiceProvider;
+use App\Modules\PublicPortal\Providers\PublicPortalServiceProvider;
 use App\Modules\Retail\Providers\RetailServiceProvider;
 
 /*
@@ -32,8 +34,8 @@ return [
         CoreServiceProvider::class,
         RetailServiceProvider::class,
         LpgServiceProvider::class,
-        // Tahap 7: App\Modules\Fertilizer\Providers\FertilizerServiceProvider::class,
-        // Tahap 8: App\Modules\PublicPortal\Providers\PublicPortalServiceProvider::class,
+        FertilizerServiceProvider::class,
+        PublicPortalServiceProvider::class,
         // Tahap 9: App\Modules\Finance\Providers\FinanceServiceProvider::class,
         // Tahap 9: App\Modules\Reporting\Providers\ReportingServiceProvider::class,
     ],
