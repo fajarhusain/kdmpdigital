@@ -67,6 +67,12 @@ DB_CONNECTION=mysql DB_DATABASE=kdmp_concurrency php tests/Concurrency/sale_conc
 
 Hasil: `success | failed: Stok ... tidak mencukupi`, 1 penjualan, stok akhir 0.
 
+## Tes Tahap 5 (`tests/Feature/LPG`)
+
+| File | Yang diuji |
+|---|---|
+| RegistrationTest (9) | Registrasi + nomor; duplikasi KK/NIK ditolak; verifikasi manual teraudit; penolakan wajib alasan; OCR (driver fake) selesai dan tidak menyetujui registrasi; OCR gagal tercatat tanpa exception; hanya satu kebijakan kuota aktif; validasi kebijakan |
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi

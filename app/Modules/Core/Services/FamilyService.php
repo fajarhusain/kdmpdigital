@@ -48,6 +48,13 @@ class FamilyService
         });
     }
 
+    public function findByKk(string $kkNumber): ?Family
+    {
+        $hash = $this->identity->blindIndex(IdentityProtector::TYPE_KK, $kkNumber);
+
+        return Family::query()->where('kk_hash', $hash)->first();
+    }
+
     public function addMember(Family $family, Person $person, string $relation, bool $isDependent = false, ?int $actorId = null): FamilyMember
     {
         if (! in_array($relation, FamilyMember::RELATIONS, true)) {

@@ -18,7 +18,8 @@ kelak dibangun di atas akses dan dokumentasi resmi.
 | 2 | Autentikasi, role & permission, manajemen pengguna, audit, dashboard | **Selesai & terverifikasi** |
 | 3 | Data anggota, keluarga, dokumen, verifikasi | **Selesai & terverifikasi** |
 | 4 | Minimarket (supplier, pembelian, persediaan, POS) | **Selesai & terverifikasi** |
-| 5–6 | LPG 3 kg (registrasi, OCR, verifikasi, kuota, distribusi) | Belum |
+| 5 | LPG 3 kg (registrasi, OCR, verifikasi, kuota) | **Selesai & terverifikasi** |
+| 6 | LPG 3 kg (distribusi, stok, koreksi) | Belum |
 | 7 | Pupuk bersubsidi (petani, alokasi, penebusan) | Belum |
 | 8 | Portal masyarakat | Belum |
 | 9 | Keuangan, akuntansi, laporan | Belum |

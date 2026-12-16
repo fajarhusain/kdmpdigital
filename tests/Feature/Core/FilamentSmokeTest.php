@@ -52,6 +52,10 @@ class FilamentSmokeTest extends TestCase
             '/admin/pos-page',
             '/admin/retail-report-page',
             '/admin/stock-movements',
+            '/admin/lpg-registrations',
+            '/admin/lpg-registrations/create',
+            '/admin/lpg-quota-policies',
+            '/admin/lpg-quota-policies/create',
         ];
 
         foreach ($pages as $page) {

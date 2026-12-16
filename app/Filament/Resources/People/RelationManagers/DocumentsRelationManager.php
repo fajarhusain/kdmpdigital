@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\People\RelationManagers;
 
+use App\Modules\Core\Jobs\ProcessDocumentOcr;
 use App\Modules\Core\Models\Document;
 use App\Modules\Core\Services\DocumentService;
 use Filament\Actions\Action;
@@ -49,6 +50,22 @@ class DocumentsRelationManager extends RelationManager
                     }),
             ])
             ->recordActions([
+                Action::make('ocr')
+                    ->label('Baca OCR')
+                    ->icon('heroicon-o-document-magnifying-glass')
+                    ->visible(fn (): bool => auth()->user()?->canAny(['people.document.view', 'people.verify']) ?? false)
+                    ->requiresConfirmation()
+                    ->modalDescription('OCR hanya membantu membaca dokumen. Hasilnya tidak menyetujui atau menolak data.')
+                    ->action(function (Document $record): void {
+                        ProcessDocumentOcr::dispatchSync($record->id);
+                        $result = $record->ocrResults()->latest('id')->first();
+
+                        Notification::make()
+                            ->title($result?->status === 'selesai' ? 'OCR selesai' : 'OCR gagal')
+                            ->body($result?->error ?? 'Hasil OCR dapat dikoreksi oleh petugas.')
+                            ->{$result?->status === 'selesai' ? 'success' : 'danger'}()
+                            ->send();
+                    }),
                 Action::make('download')
                     ->label('Buka')
                     ->icon('heroicon-o-arrow-down-tray')

@@ -25,7 +25,8 @@ class AccessSeeder extends Seeder
             'panel.access', 'user.view', 'user.manage', 'business_unit.manage', 'settings.manage',
             'people.view', 'people.create', 'people.update', 'people.verify', 'people.document.view',
             'people.nik.view', 'retail.report.view', 'retail.sale.view', 'retail.sale.cancel',
-            'lpg.registration.view', 'lpg.report.view',
+            'lpg.registration.view', 'lpg.registration.create', 'lpg.registration.verify',
+            'lpg.quota.manage', 'lpg.report.view',
             'fertilizer.report.view', 'announcement.manage', 'complaint.reply',
         ],
         'bendahara' => [

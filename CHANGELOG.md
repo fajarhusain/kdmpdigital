@@ -2,6 +2,23 @@
 
 Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 
+## [Tahap 5] — 2026-12-16
+
+### Ditambahkan
+- Tabel `lpg_quota_policies` (satu kebijakan aktif, kebijakan operasional koperasi) dan
+  `lpg_registrations` (unik per NIK dan per KK).
+- `RegistrationService`: registrasi memakai data warga/keluarga yang ada, deteksi duplikasi
+  NIK/KK, nomor registrasi, verifikasi/tolak manual + audit.
+- OCR lokal: kontrak `OcrDriver`, `TesseractDriver` (proses lokal, dokumen tidak keluar server),
+  `FakeDriver` untuk tes, `OcrTextParser`, job `ProcessDocumentOcr` (queue, mencatat status/gagal).
+- Panel admin: Registrasi LPG (ajukan, verifikasi, tolak), Kebijakan Kuota LPG, tombol "Baca OCR"
+  pada dokumen warga.
+- Tes: registrasi, duplikasi KK/NIK, verifikasi manual, OCR selesai/gagal, OCR tidak menyetujui,
+  hanya satu kebijakan aktif.
+
+### Diverifikasi
+- `php artisan test`: 79 lulus (237 assertion); migration SQLite & MySQL; `pint` bersih.
+
 ## [Tahap 4] — 2026-12-16
 
 ### Ditambahkan

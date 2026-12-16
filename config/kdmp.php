@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Core\Providers\CoreServiceProvider;
+use App\Modules\LPG\Providers\LpgServiceProvider;
 use App\Modules\Retail\Providers\RetailServiceProvider;
 
 /*
@@ -30,7 +31,7 @@ return [
     'modules' => [
         CoreServiceProvider::class,
         RetailServiceProvider::class,
-        // Tahap 5-6: App\Modules\LPG\Providers\LpgServiceProvider::class,
+        LpgServiceProvider::class,
         // Tahap 7: App\Modules\Fertilizer\Providers\FertilizerServiceProvider::class,
         // Tahap 8: App\Modules\PublicPortal\Providers\PublicPortalServiceProvider::class,
         // Tahap 9: App\Modules\Finance\Providers\FinanceServiceProvider::class,
@@ -59,6 +60,18 @@ return [
         'max_kb' => (int) env('KDMP_DOCUMENT_MAX_KB', 4096),
         'mimes' => ['jpg', 'jpeg', 'png', 'pdf'],
         'temporary_url_minutes' => 5,
+    ],
+
+    /*
+    | OCR dokumen identitas. Default memakai Tesseract lokal agar dokumen
+    | tidak dikirim ke pihak ketiga. 'fake' hanya untuk pengembangan/tes.
+    */
+    'ocr' => [
+        'driver' => env('KDMP_OCR_DRIVER', 'tesseract'),
+        'tesseract_binary' => env('KDMP_TESSERACT_BINARY', 'tesseract'),
+        'tesseract_language' => env('KDMP_TESSERACT_LANGUAGE', 'ind'),
+        'timeout' => (int) env('KDMP_OCR_TIMEOUT', 60),
+        'fake_fields' => [],
     ],
 
     /*

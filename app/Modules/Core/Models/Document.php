@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Modules\Core\Concerns\Auditable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
@@ -51,6 +52,11 @@ class Document extends Model
     public function uploader(): BelongsTo
     {
         return $this->belongsTo(User::class, 'uploaded_by');
+    }
+
+    public function ocrResults(): HasMany
+    {
+        return $this->hasMany(OcrResult::class);
     }
 
     public function temporaryUrl(int $minutes = 5): string
