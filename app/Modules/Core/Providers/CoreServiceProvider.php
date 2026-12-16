@@ -3,11 +3,19 @@
 namespace App\Modules\Core\Providers;
 
 use App\Modules\Core\Console\Commands\CheckEnvironmentCommand;
+use App\Modules\Core\Console\Commands\CreateSuperAdminCommand;
 use App\Modules\Core\Console\Commands\GenerateIdentityKeyCommand;
+use App\Modules\Core\Listeners\PreventInactiveLogin;
+use App\Modules\Core\Listeners\RecordLoginHistory;
 use App\Modules\Core\Services\AuditLogger;
 use App\Modules\Core\Services\IdentityProtector;
 use App\Modules\Core\Services\SettingService;
+use Illuminate\Auth\Events\Attempting;
+use Illuminate\Auth\Events\Failed;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Contracts\Encryption\Encrypter;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class CoreServiceProvider extends ServiceProvider
@@ -36,9 +44,18 @@ class CoreServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
 
+        Event::listen(Attempting::class, PreventInactiveLogin::class);
+        Event::listen(Login::class, [RecordLoginHistory::class, 'handleLogin']);
+        Event::listen(Failed::class, [RecordLoginHistory::class, 'handleFailed']);
+
+        Gate::before(function ($user, string $ability) {
+            return $user->hasRole('super_admin') ? true : null;
+        });
+
         if ($this->app->runningInConsole()) {
             $this->commands([
                 CheckEnvironmentCommand::class,
+                CreateSuperAdminCommand::class,
                 GenerateIdentityKeyCommand::class,
             ]);
         }

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Modules\Core\Database\Seeders\AccessSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
 use Illuminate\Database\Seeder;
 
@@ -16,6 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             CoreSeeder::class,
+            AccessSeeder::class,
         ]);
     }
 }

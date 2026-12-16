@@ -36,6 +36,14 @@ Catatan: 29 tes pada AGENTS.md §2 merujuk ke `tests/Feature/Core` (9 identity,
 6 audit, 5 setting, 7 fondasi, 2 perintah). Dua tes contoh bawaan Laravel tetap
 dipertahankan sebagai smoke test HTTP dan unit test dasar.
 
+## Tes Tahap 2 (`tests/Feature/Core`)
+
+| File | Yang diuji |
+|---|---|
+| AccessControlTest (12) | Seeder role/permission idempoten; Super Admin lolos semua Gate; login sukses/gagal tercatat; akun nonaktif ditolak; `/admin` untuk staf; 403 tanpa izin panel; kasir tidak bisa membuka manajemen pengguna; auditor membuka audit log & riwayat login |
+| LoginRateLimitTest (1) | Login Filament dibatasi 5 percobaan/menit; percobaan ke-6 dengan password benar tetap gagal |
+| CreateSuperAdminCommandTest (2) | Perintah membuat Super Admin tanpa password bawaan; password pendek/email duplikat ditolak |
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi

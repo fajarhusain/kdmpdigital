@@ -6,18 +6,22 @@ namespace App\Models;
 use App\Modules\Core\Concerns\Auditable;
 use App\Modules\Core\Models\BusinessUnit;
 use Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     use Auditable;
 
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
+    use HasRoles;
     use Notifiable;
 
     /**
@@ -26,6 +30,16 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected array $auditExclude = ['last_login_at'];
+
+    /**
+     * Nilai bawaan agar model yang baru dibuat langsung konsisten dengan
+     * default kolom database (is_active = true).
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'is_active' => true,
+    ];
 
     /**
      * @var list<string>
@@ -65,6 +79,18 @@ class User extends Authenticatable
         return $this->belongsToMany(BusinessUnit::class, 'user_units')
             ->withPivot('is_primary')
             ->withTimestamps();
+    }
+
+    /**
+     * Hanya staf aktif yang memiliki izin panel yang boleh masuk /admin.
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        if (! $this->is_active) {
+            return false;
+        }
+
+        return $this->hasRole('super_admin') || $this->can('panel.access');
     }
 
     public function belongsToUnit(string $code): bool

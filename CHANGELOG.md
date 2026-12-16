@@ -2,6 +2,26 @@
 
 Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 
+## [Tahap 2] — 2026-12-16
+
+### Ditambahkan
+- Paket: `spatie/laravel-permission` ^8.6, `filament/filament` ^5.12 (beserta Livewire).
+- Role (14) dan permission berbasis aksi lewat `AccessSeeder`; `Gate::before` untuk Super Admin.
+- Tabel `login_histories` + pencatatan login berhasil/gagal tanpa menyimpan password.
+- `PreventInactiveLogin` (event `Attempting`): akun nonaktif ditolak di semua guard.
+- `User` mengimplementasikan `FilamentUser::canAccessPanel`; default `is_active` konsisten.
+- Filament panel `/admin` (warna korporat, sidebar ciut, notifikasi database, profil):
+  Pengguna, Unit Usaha, Audit Log (baca saja), Riwayat Login (baca saja), widget statistik dari database.
+- Perintah interaktif `kdmp:create-super-admin` tanpa password bawaan.
+- Tabel `notifications` (kanal database).
+- Tes: role/permission idempoten, login sukses/gagal, akun nonaktif ditolak, rate limit Filament
+  (5 percobaan/menit), 403 di luar role, auditor dapat membuka audit log dan riwayat login.
+
+### Diverifikasi
+- `php artisan test`: 44 lulus (110 assertion).
+- `migrate:fresh --seed` pada SQLite dan MySQL 8.4.
+- `vendor/bin/pint --test`: bersih.
+
 ## [Tahap 1] — 2026-12-16
 
 ### Ditambahkan
