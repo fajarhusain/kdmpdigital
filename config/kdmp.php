@@ -1,0 +1,82 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Konfigurasi KDMP DIGITAL
+|--------------------------------------------------------------------------
+|
+| Konfigurasi aplikasi yang khusus untuk KDMP DIGITAL Mangunrekso.
+| Nilai rahasia (kunci HMAC identitas) WAJIB berasal dari .env dan
+| tidak boleh ditulis di file ini atau di repository.
+|
+*/
+
+return [
+
+    'name' => env('KDMP_APP_NAME', 'KDMP DIGITAL'),
+
+    'organization' => 'Koperasi Desa Merah Putih Mangunrekso',
+
+    'currency' => 'IDR',
+
+    /*
+    | Modul yang aktif. Setiap modul mendaftarkan ServiceProvider sendiri.
+    | Modul baru ditambahkan ke daftar ini hanya setelah tahapnya selesai
+    | dan lulus pengujian, agar tidak ada modul/menu palsu.
+    */
+    'modules' => [
+        App\Modules\Core\Providers\CoreServiceProvider::class,
+        // Tahap 4: App\Modules\Retail\Providers\RetailServiceProvider::class,
+        // Tahap 5-6: App\Modules\LPG\Providers\LpgServiceProvider::class,
+        // Tahap 7: App\Modules\Fertilizer\Providers\FertilizerServiceProvider::class,
+        // Tahap 8: App\Modules\PublicPortal\Providers\PublicPortalServiceProvider::class,
+        // Tahap 9: App\Modules\Finance\Providers\FinanceServiceProvider::class,
+        // Tahap 9: App\Modules\Reporting\Providers\ReportingServiceProvider::class,
+    ],
+
+    /*
+    | Perlindungan data identitas (NIK, nomor KK).
+    | - Nilai asli dienkripsi dengan APP_KEY (Laravel Encrypter, AES-256-CBC + MAC).
+    | - Deteksi duplikasi memakai HMAC-SHA256 dengan kunci TERPISAH dari APP_KEY.
+    | Kunci dibuat dengan: php artisan kdmp:identity-key
+    | PERINGATAN: mengganti kunci HMAC membuat seluruh blind index lama tidak cocok.
+    */
+    'identity' => [
+        'hmac_key' => env('KDMP_IDENTITY_HMAC_KEY'),
+        'min_key_bytes' => 32,
+    ],
+
+    /*
+    | Dokumen pribadi (KTP, KK) disimpan di disk privat.
+    | Disk 'local' Laravel 11+ berakar di storage/app/private (tidak publik).
+    */
+    'documents' => [
+        'disk' => env('KDMP_DOCUMENT_DISK', 'local'),
+        'directory' => 'identity-documents',
+        'max_kb' => (int) env('KDMP_DOCUMENT_MAX_KB', 4096),
+        'mimes' => ['jpg', 'jpeg', 'png', 'pdf'],
+        'temporary_url_minutes' => 5,
+    ],
+
+    /*
+    | Kunci yang selalu disamarkan di audit log (dibandingkan tanpa
+    | membedakan huruf besar/kecil). Akhiran _encrypted dan _hash juga
+    | selalu disamarkan.
+    */
+    'audit' => [
+        'redacted_keys' => [
+            'password',
+            'password_confirmation',
+            'remember_token',
+            'token',
+            'api_key',
+            'secret',
+            'nik',
+            'kk_number',
+            'no_kk',
+            'nomor_kk',
+        ],
+        'redacted_suffixes' => ['_encrypted', '_hash', '_token', '_secret'],
+    ],
+
+];

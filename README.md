@@ -1,0 +1,54 @@
+# KDMP DIGITAL
+
+Sistem Informasi Terintegrasi **Koperasi Desa Merah Putih Mangunrekso**.
+Domain target: https://kdmp-mangunrekso.id
+
+> Satu aplikasi, satu database, satu sistem login, banyak modul operasional.
+
+Aplikasi ini adalah sistem administrasi pendukung milik koperasi. Aplikasi ini
+**bukan aplikasi resmi pemerintah** dan tidak terintegrasi dengan sistem
+pemerintah mana pun (termasuk e-RDKK / i-Pubers) kecuali integrasi tersebut
+kelak dibangun di atas akses dan dokumentasi resmi.
+
+## Status
+
+| Tahap | Cakupan | Status |
+|---|---|---|
+| 1 | Analisis lingkungan, fondasi Laravel, struktur modul, migration inti, dokumentasi | **Selesai ditulis — tes perlu dijalankan di lokal** (lihat TESTING.md) |
+| 2 | Autentikasi, role & permission, manajemen pengguna, audit, dashboard | Belum |
+| 3 | Data anggota, keluarga, dokumen, verifikasi | Belum |
+| 4 | Minimarket (supplier, pembelian, persediaan, POS) | Belum |
+| 5–6 | LPG 3 kg (registrasi, OCR, verifikasi, kuota, distribusi) | Belum |
+| 7 | Pupuk bersubsidi (petani, alokasi, penebusan) | Belum |
+| 8 | Portal masyarakat | Belum |
+| 9 | Keuangan, akuntansi, laporan | Belum |
+| 10 | Pengujian menyeluruh, audit keamanan, deployment | Belum |
+
+## Teknologi
+
+Laravel 12 · PHP ≥ 8.2 · MySQL/MariaDB (produksi) · SQLite (pengembangan & tes) ·
+Filament (Tahap 2) · Blade · Tailwind CSS · PHPUnit · Queue & Scheduler.
+
+## Mulai cepat
+
+```bash
+bash scripts/install.sh kdmp-digital     # dari folder paket Tahap 1
+cd kdmp-digital
+php artisan kdmp:check-environment
+php artisan test
+```
+
+Panduan lengkap: [INSTALLATION.md](INSTALLATION.md).
+
+## Dokumentasi
+
+- [CLAUDE.md](CLAUDE.md) — aturan kerja untuk Claude Code
+- [PROJECT_SPEC.md](PROJECT_SPEC.md) — spesifikasi & keputusan arsitektur
+- [DATABASE_DESIGN.md](DATABASE_DESIGN.md) — rancangan database
+- [MODULE_DOCUMENTATION.md](MODULE_DOCUMENTATION.md) — modul dan layanan
+- [INSTALLATION.md](INSTALLATION.md) — instalasi di MacBook
+- [DEPLOYMENT.md](DEPLOYMENT.md) — deployment ke server Linux
+- [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — REST API
+- [SECURITY.md](SECURITY.md) — keamanan & pelindungan data pribadi
+- [TESTING.md](TESTING.md) — pengujian
+- [CHANGELOG.md](CHANGELOG.md) — riwayat perubahan
