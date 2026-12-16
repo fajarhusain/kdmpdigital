@@ -2,6 +2,25 @@
 
 Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 
+## [Tahap 3] — 2026-12-16
+
+### Ditambahkan
+- Tabel `people`, `families`, `family_members`, `documents`, `ocr_results`, `person_change_logs`.
+- `PersonService` & `FamilyService`: enkripsi NIK/KK + blind index, deteksi duplikasi,
+  koreksi wajib alasan (tercatat di `person_change_logs`), verifikasi manual, pencarian
+  nama/NIK persis.
+- `DocumentService`: validasi MIME asli (finfo), batas ukuran, nama acak, disk privat,
+  hash SHA-256, temporary signed URL + Policy.
+- Policy `PersonPolicy` dan `DocumentPolicy` (masyarakat hanya data sendiri).
+- Rute `documents.show` (auth + signed).
+- Panel admin: Data Warga (NIK tersamar, verifikasi/tolak, unggah & buka dokumen),
+  Data Keluarga (KK tersamar, anggota keluarga).
+- Tes: duplikasi NIK/KK, plaintext tidak tersimpan, koreksi berlog, akses dokumen,
+  isolasi data masyarakat, seluruh halaman admin terbuka.
+
+### Diverifikasi
+- `php artisan test`: 57 lulus (150 assertion); `pint` bersih; migration SQLite & MySQL.
+
 ## [Tahap 2] — 2026-12-16
 
 ### Ditambahkan

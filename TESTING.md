@@ -44,6 +44,13 @@ dipertahankan sebagai smoke test HTTP dan unit test dasar.
 | LoginRateLimitTest (1) | Login Filament dibatasi 5 percobaan/menit; percobaan ke-6 dengan password benar tetap gagal |
 | CreateSuperAdminCommandTest (2) | Perintah membuat Super Admin tanpa password bawaan; password pendek/email duplikat ditolak |
 
+## Tes Tahap 3 (`tests/Feature/Core`)
+
+| File | Yang diuji |
+|---|---|
+| PeopleTest (10) | NIK terenkripsi & tidak ada plaintext; duplikasi NIK/KK ditolak; anggota ganda ditolak; koreksi identitas wajib alasan + tercatat; verifikasi manual teraudit; pencarian nama/NIK; masyarakat hanya melihat data sendiri; dokumen privat + signed URL + otorisasi; tipe berkas berbahaya ditolak |
+| FilamentSmokeTest (1) | Seluruh halaman admin tahap 2–3 merender tanpa error |
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi

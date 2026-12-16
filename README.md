@@ -16,7 +16,7 @@ kelak dibangun di atas akses dan dokumentasi resmi.
 |---|---|---|
 | 1 | Analisis lingkungan, fondasi Laravel, struktur modul, migration inti, dokumentasi | **Selesai & terverifikasi** — 31 tes lulus, migration SQLite + MySQL (lihat TESTING.md) |
 | 2 | Autentikasi, role & permission, manajemen pengguna, audit, dashboard | **Selesai & terverifikasi** |
-| 3 | Data anggota, keluarga, dokumen, verifikasi | Belum |
+| 3 | Data anggota, keluarga, dokumen, verifikasi | **Selesai & terverifikasi** |
 | 4 | Minimarket (supplier, pembelian, persediaan, POS) | Belum |
 | 5–6 | LPG 3 kg (registrasi, OCR, verifikasi, kuota, distribusi) | Belum |
 | 7 | Pupuk bersubsidi (petani, alokasi, penebusan) | Belum |

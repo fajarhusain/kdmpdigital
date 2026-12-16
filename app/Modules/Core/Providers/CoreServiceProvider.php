@@ -7,6 +7,10 @@ use App\Modules\Core\Console\Commands\CreateSuperAdminCommand;
 use App\Modules\Core\Console\Commands\GenerateIdentityKeyCommand;
 use App\Modules\Core\Listeners\PreventInactiveLogin;
 use App\Modules\Core\Listeners\RecordLoginHistory;
+use App\Modules\Core\Models\Document;
+use App\Modules\Core\Models\Person;
+use App\Modules\Core\Policies\DocumentPolicy;
+use App\Modules\Core\Policies\PersonPolicy;
 use App\Modules\Core\Services\AuditLogger;
 use App\Modules\Core\Services\IdentityProtector;
 use App\Modules\Core\Services\SettingService;
@@ -43,6 +47,10 @@ class CoreServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+        $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
+
+        Gate::policy(Person::class, PersonPolicy::class);
+        Gate::policy(Document::class, DocumentPolicy::class);
 
         Event::listen(Attempting::class, PreventInactiveLogin::class);
         Event::listen(Login::class, [RecordLoginHistory::class, 'handleLogin']);
