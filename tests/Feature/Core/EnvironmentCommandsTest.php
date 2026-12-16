@@ -3,6 +3,7 @@
 namespace Tests\Feature\Core;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class EnvironmentCommandsTest extends TestCase
@@ -34,7 +35,7 @@ class EnvironmentCommandsTest extends TestCase
     public function test_check_environment_runs(): void
     {
         config(['kdmp.identity.hmac_key' => 'base64:'.base64_encode(str_repeat('k', 32))]);
-        \Illuminate\Support\Facades\Storage::fake((string) config('kdmp.documents.disk'));
+        Storage::fake((string) config('kdmp.documents.disk'));
 
         $this->artisan('kdmp:check-environment')
             ->expectsOutputToContain('Pemeriksaan');

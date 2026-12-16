@@ -14,7 +14,7 @@ kelak dibangun di atas akses dan dokumentasi resmi.
 
 | Tahap | Cakupan | Status |
 |---|---|---|
-| 1 | Analisis lingkungan, fondasi Laravel, struktur modul, migration inti, dokumentasi | **Selesai ditulis — tes perlu dijalankan di lokal** (lihat TESTING.md) |
+| 1 | Analisis lingkungan, fondasi Laravel, struktur modul, migration inti, dokumentasi | **Selesai & terverifikasi** — 31 tes lulus, migration SQLite + MySQL (lihat TESTING.md) |
 | 2 | Autentikasi, role & permission, manajemen pengguna, audit, dashboard | Belum |
 | 3 | Data anggota, keluarga, dokumen, verifikasi | Belum |
 | 4 | Minimarket (supplier, pembelian, persediaan, POS) | Belum |

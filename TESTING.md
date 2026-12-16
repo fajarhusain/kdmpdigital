@@ -20,14 +20,21 @@ Tes memakai SQLite in-memory (`phpunit.xml`), cache `array`, tanpa data asli.
 
 ## Hasil verifikasi Tahap 1
 
-| Pemeriksaan | Tempat | Hasil |
-|---|---|---|
-| Lint sintaks seluruh file PHP (`php -l`, PHP 8.3) | sandbox | ✅ 26 file tanpa error |
-| Logika IdentityProtector & redaksi AuditLogger, diuji mandiri tanpa framework | sandbox | ✅ 14/14 lulus |
-| Installer overlay terhadap tiruan struktur Laravel 12 (salin, cadangan `.orig`, file konflik dilewati, idempotent) | sandbox | ✅ |
-| `php artisan migrate --seed` + `php artisan test` (29 tes) | **MacBook** | ⏳ **belum dijalankan** — sandbox tidak bisa mengunduh Laravel |
+Diverifikasi pada 2026-12-16 di MacBook (macOS, PHP 8.4.26, Laravel 12,
+SQLite 3.54.1, MySQL 8.4.11).
 
-Setelah `install.sh` selesai di MacBook, catat hasilnya di CHANGELOG.md.
+| Pemeriksaan | Hasil |
+|---|---|
+| `php artisan kdmp:check-environment` | ✅ semua butir kritis OK (butir "Database produksi" memang PERLU TINDAKAN selama memakai SQLite) |
+| `php artisan migrate:fresh --seed` (SQLite) | ✅ 8 migration + `CoreSeeder` |
+| `php artisan migrate:fresh --seed` (MySQL 8.4) | ✅ 8 migration + `CoreSeeder` |
+| `php artisan migrate:reset` lalu `migrate --seed` (SQLite & MySQL) | ✅ seluruh `down()` berjalan |
+| `php artisan test` | ✅ **31 lulus / 0 gagal, 67 assertion** (29 tes Core + 2 tes contoh Laravel) |
+| `vendor/bin/pint --test` | ✅ bersih setelah perapian format otomatis |
+
+Catatan: 29 tes pada AGENTS.md §2 merujuk ke `tests/Feature/Core` (9 identity,
+6 audit, 5 setting, 7 fondasi, 2 perintah). Dua tes contoh bawaan Laravel tetap
+dipertahankan sebagai smoke test HTTP dan unit test dasar.
 
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG

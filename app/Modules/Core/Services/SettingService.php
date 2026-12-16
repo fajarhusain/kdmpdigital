@@ -16,9 +16,7 @@ class SettingService
 {
     public const CACHE_KEY = 'kdmp.settings.all';
 
-    public function __construct(private readonly AuditLogger $audit)
-    {
-    }
+    public function __construct(private readonly AuditLogger $audit) {}
 
     public function get(string $key, mixed $default = null): mixed
     {

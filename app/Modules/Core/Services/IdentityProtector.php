@@ -30,8 +30,7 @@ class IdentityProtector
         private readonly Encrypter $encrypter,
         private readonly ?string $hmacKey,
         private readonly int $minKeyBytes = 32,
-    ) {
-    }
+    ) {}
 
     /**
      * Hapus spasi, titik, dan tanda hubung lalu pastikan tepat 16 digit.

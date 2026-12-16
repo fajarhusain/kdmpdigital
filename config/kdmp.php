@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\Core\Providers\CoreServiceProvider;
+
 /*
 |--------------------------------------------------------------------------
 | Konfigurasi KDMP DIGITAL
@@ -25,7 +27,7 @@ return [
     | dan lulus pengujian, agar tidak ada modul/menu palsu.
     */
     'modules' => [
-        App\Modules\Core\Providers\CoreServiceProvider::class,
+        CoreServiceProvider::class,
         // Tahap 4: App\Modules\Retail\Providers\RetailServiceProvider::class,
         // Tahap 5-6: App\Modules\LPG\Providers\LpgServiceProvider::class,
         // Tahap 7: App\Modules\Fertilizer\Providers\FertilizerServiceProvider::class,

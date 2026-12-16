@@ -19,8 +19,15 @@ Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 - Dokumentasi: README, CLAUDE, PROJECT_SPEC, DATABASE_DESIGN, MODULE_DOCUMENTATION,
   INSTALLATION, DEPLOYMENT, API_DOCUMENTATION, SECURITY, TESTING, CHANGELOG.
 
-### Diverifikasi
-- Lint PHP 26 file; uji mandiri logika identitas & redaksi (14/14); uji installer.
+### Diverifikasi (2026-12-16, MacBook)
+- `php artisan kdmp:check-environment`: semua pemeriksaan kritis OK.
+- `php artisan migrate:fresh --seed` pada SQLite dan MySQL 8.4; `migrate:reset`
+  (seluruh `down()`) juga lulus di kedua database, lalu di-seed ulang.
+- `php artisan test`: **31 lulus / 67 assertion** (29 tes Core + 2 tes contoh).
+- `vendor/bin/pint --test`: bersih setelah perapian format (import, kutip tunggal,
+  spasi operator). Tidak ada perubahan perilaku.
 
-### Belum diverifikasi
-- `php artisan migrate --seed` dan `php artisan test` pada Laravel 12 sungguhan — jalankan di MacBook.
+### Diubah
+- Menghapus artefak installer `README.md.orig`, `app/Models/User.php.orig`,
+  `database/seeders/DatabaseSeeder.php.orig` dari repositori setelah verifikasi.
+- README dan TESTING diperbarui dari "belum diverifikasi" menjadi terverifikasi.

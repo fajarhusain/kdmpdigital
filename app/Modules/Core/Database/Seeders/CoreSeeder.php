@@ -4,6 +4,7 @@ namespace App\Modules\Core\Database\Seeders;
 
 use App\Modules\Core\Models\BusinessUnit;
 use App\Modules\Core\Models\Setting;
+use App\Modules\Core\Services\SettingService;
 use Illuminate\Database\Seeder;
 
 /**
@@ -56,6 +57,6 @@ class CoreSeeder extends Seeder
             );
         }
 
-        app(\App\Modules\Core\Services\SettingService::class)->flush();
+        app(SettingService::class)->flush();
     }
 }
