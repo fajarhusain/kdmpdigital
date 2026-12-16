@@ -63,6 +63,15 @@ return [
     ],
 
     /*
+    | Kebijakan awal LPG (kebijakan operasional koperasi, BUKAN ketentuan
+    | pemerintah). Dapat diubah Super Admin lewat tabel lpg_quota_policies.
+    */
+    'lpg' => [
+        'default_max_cylinders' => (int) env('KDMP_LPG_MAX_CYLINDERS', 1),
+        'default_period_days' => (int) env('KDMP_LPG_PERIOD_DAYS', 7),
+    ],
+
+    /*
     | OCR dokumen identitas. Default memakai Tesseract lokal agar dokumen
     | tidak dikirim ke pihak ketiga. 'fake' hanya untuk pengembangan/tes.
     */

@@ -73,6 +73,21 @@ Hasil: `success | failed: Stok ... tidak mencukupi`, 1 penjualan, stok akhir 0.
 |---|---|
 | RegistrationTest (9) | Registrasi + nomor; duplikasi KK/NIK ditolak; verifikasi manual teraudit; penolakan wajib alasan; OCR (driver fake) selesai dan tidak menyetujui registrasi; OCR gagal tercatat tanpa exception; hanya satu kebijakan kuota aktif; validasi kebijakan |
 
+## Tes Tahap 6 (`tests/Feature/LPG`)
+
+| File | Yang diuji |
+|---|---|
+| DistributionTest (8) | Distribusi tercatat & stok berkurang; kuota ditegakkan; idempotency; registrasi belum terverifikasi ditolak; stok kurang ditolak; pembatalan mengembalikan stok/kuota + koreksi/audit; tanggal berikutnya; kuota mengikuti kebijakan aktif |
+
+Konkurensi kuota LPG:
+
+```bash
+DB_CONNECTION=mysql DB_DATABASE=kdmp_concurrency php artisan migrate:fresh --force
+DB_CONNECTION=mysql DB_DATABASE=kdmp_concurrency php tests/Concurrency/lpg_distribution_concurrency.php
+```
+
+Hasil: `failed: Kuota terlampaui ... | success`, distribusi 1, kuota 1, stok 4.
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi

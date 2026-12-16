@@ -2,6 +2,23 @@
 
 Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 
+## [Tahap 6] — 2026-12-16
+
+### Ditambahkan
+- `lpg_products`, `lpg_stock_movements`, `lpg_distributions`, `lpg_quota_usage`,
+  `lpg_distribution_corrections`.
+- `LpgStockService` (penerimaan/keluar/kembalikan dengan lock), `DistributionService`:
+  registrasi wajib terverifikasi, kuota aktif dari kebijakan, stok server-side, idempotency,
+  pembatalan mengembalikan stok & kuota + tercatat di koreksi/audit, perkiraan tanggal berikutnya.
+- `LpgSeeder`: produk LPG 3 kg + kebijakan awal 1 tabung/7 hari (operasional koperasi).
+- Panel: produk & stok LPG (penerimaan), distribusi (buat/batalkan, bukti privat),
+  laporan distribusi LPG per tanggal/produk/keluarga + stok.
+- Uji konkurensi LPG di MySQL (dua distribusi untuk KK yang sama).
+
+### Diverifikasi
+- `php artisan test`: 87 lulus (260 assertion); MySQL migration; `pint`.
+- Konkurensi LPG: satu berhasil, kuota 1, stok konsisten.
+
 ## [Tahap 5] — 2026-12-16
 
 ### Ditambahkan
