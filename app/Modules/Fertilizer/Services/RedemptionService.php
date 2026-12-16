@@ -4,6 +4,8 @@ namespace App\Modules\Fertilizer\Services;
 
 use App\Models\User;
 use App\Modules\Core\Services\AuditLogger;
+use App\Modules\Fertilizer\Events\FertilizerRedeemed;
+use App\Modules\Fertilizer\Events\FertilizerRedemptionCancelled;
 use App\Modules\Fertilizer\Models\Farmer;
 use App\Modules\Fertilizer\Models\FarmerAllocation;
 use App\Modules\Fertilizer\Models\Fertilizer;
@@ -46,7 +48,7 @@ class RedemptionService
             return $existing;
         }
 
-        return DB::transaction(function () use ($farmer, $items, $idempotencyKey, $user, $notes): FertilizerDistribution {
+        $distribution = DB::transaction(function () use ($farmer, $items, $idempotencyKey, $user, $notes): FertilizerDistribution {
             $farmer = Farmer::query()->whereKey($farmer->getKey())->lockForUpdate()->firstOrFail();
 
             if (! $farmer->isVerified()) {
@@ -134,6 +136,10 @@ class RedemptionService
 
             return $distribution->fresh(['farmer.person', 'items.fertilizer']);
         });
+
+        FertilizerRedeemed::dispatch($distribution);
+
+        return $distribution;
     }
 
     public function cancel(FertilizerDistribution $distribution, User $user, string $reason): FertilizerDistribution
@@ -142,7 +148,7 @@ class RedemptionService
             throw ValidationException::withMessages(['reason' => 'Alasan pembatalan wajib diisi.']);
         }
 
-        return DB::transaction(function () use ($distribution, $user, $reason): FertilizerDistribution {
+        $cancelled = DB::transaction(function () use ($distribution, $user, $reason): FertilizerDistribution {
             $distribution = FertilizerDistribution::query()->whereKey($distribution->getKey())->lockForUpdate()->firstOrFail();
 
             if ($distribution->status === 'dibatalkan') {
@@ -174,5 +180,9 @@ class RedemptionService
 
             return $distribution->fresh();
         });
+
+        FertilizerRedemptionCancelled::dispatch($cancelled, $reason);
+
+        return $cancelled;
     }
 }

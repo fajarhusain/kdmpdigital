@@ -4,6 +4,7 @@ namespace Tests\Feature\LPG;
 
 use App\Models\User;
 use App\Modules\Core\Database\Seeders\AccessSeeder;
+use App\Modules\Finance\Database\Seeders\FinanceSeeder;
 use App\Modules\LPG\Database\Seeders\LpgSeeder;
 use App\Modules\LPG\Models\LpgDistribution;
 use App\Modules\LPG\Models\LpgDistributionCorrection;
@@ -36,6 +37,7 @@ class DistributionTest extends TestCase
 
         $this->seed(AccessSeeder::class);
         $this->seed(LpgSeeder::class);
+        $this->seed(FinanceSeeder::class);
 
         $this->service = app(DistributionService::class);
         $this->product = LpgProduct::query()->firstOrFail();
@@ -76,6 +78,7 @@ class DistributionTest extends TestCase
         $this->assertSame(9, app(LpgStockService::class)->stock($this->product->fresh()));
         $this->assertDatabaseHas('lpg_quota_usage', ['family_id' => $this->registration->family_id, 'quantity' => 1]);
         $this->assertDatabaseHas('audit_logs', ['event' => 'lpg.distribution.created']);
+        $this->assertDatabaseHas('journal_entries', ['source_type' => 'lpg_distribution', 'source_id' => $distribution->id, 'status' => 'posted']);
     }
 
     public function test_quota_is_enforced_server_side(): void

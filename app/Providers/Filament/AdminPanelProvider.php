@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Widgets\CoreStatsOverview;
+use App\Filament\Widgets\OperationsStatsOverview;
 use Filament\Auth\Pages\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -60,6 +61,7 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([
                 AccountWidget::class,
                 CoreStatsOverview::class,
+                OperationsStatsOverview::class,
             ])
             ->middleware([
                 DisableBladeIconComponents::class,

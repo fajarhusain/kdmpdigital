@@ -4,6 +4,7 @@ namespace App\Modules\Retail\Services;
 
 use App\Models\User;
 use App\Modules\Core\Services\AuditLogger;
+use App\Modules\Retail\Events\PurchaseReceived;
 use App\Modules\Retail\Models\GoodsReceipt;
 use App\Modules\Retail\Models\GoodsReceiptItem;
 use App\Modules\Retail\Models\Product;
@@ -99,7 +100,7 @@ class PurchaseService
             throw ValidationException::withMessages(['items' => 'Tidak ada barang yang diterima.']);
         }
 
-        return DB::transaction(function () use ($order, $items, $user, $notes): GoodsReceipt {
+        $receipt = DB::transaction(function () use ($order, $items, $user, $notes): GoodsReceipt {
             $order = PurchaseOrder::query()->whereKey($order->getKey())->lockForUpdate()->firstOrFail();
 
             if (in_array($order->status, ['dibatalkan', 'diterima'], true)) {
@@ -183,6 +184,10 @@ class PurchaseService
 
             return $receipt->fresh(['items']);
         });
+
+        PurchaseReceived::dispatch($receipt);
+
+        return $receipt;
     }
 
     /**

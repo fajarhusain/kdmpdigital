@@ -22,7 +22,7 @@ kelak dibangun di atas akses dan dokumentasi resmi.
 | 6 | LPG 3 kg (distribusi, stok, koreksi) | **Selesai & terverifikasi** |
 | 7 | Pupuk bersubsidi (petani, alokasi, penebusan) | **Selesai & terverifikasi** |
 | 8 | Portal masyarakat | **Selesai & terverifikasi** |
-| 9 | Keuangan, akuntansi, laporan | Belum |
+| 9 | Keuangan, akuntansi, laporan | **Selesai & terverifikasi** |
 | 10 | Pengujian menyeluruh, audit keamanan, deployment | Belum |
 
 ## Teknologi

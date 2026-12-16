@@ -5,6 +5,7 @@ namespace Tests\Feature\Retail;
 use App\Filament\Pages\PosPage;
 use App\Models\User;
 use App\Modules\Core\Database\Seeders\AccessSeeder;
+use App\Modules\Finance\Database\Seeders\FinanceSeeder;
 use App\Modules\Retail\Models\Product;
 use App\Modules\Retail\Models\ProductCategory;
 use App\Modules\Retail\Models\Sale;
@@ -22,6 +23,7 @@ class PosPageTest extends TestCase
     public function test_cashier_can_complete_a_sale_through_the_pos_page(): void
     {
         $this->seed(AccessSeeder::class);
+        $this->seed(FinanceSeeder::class);
 
         $warehouse = Warehouse::create(['code' => 'GD1', 'name' => 'Gudang Utama']);
         $category = ProductCategory::create(['name' => 'Sembako']);

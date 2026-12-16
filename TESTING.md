@@ -102,6 +102,13 @@ Konkurensi penebusan: `tests/Concurrency/fertilizer_redemption_concurrency.php` 
 |---|---|
 | PortalTest (9) | Semua halaman publik; registrasi role masyarakat; akun nonaktif ditolak; rate limit login; `/akun` wajib login; NIK tersamar; pengaduan tersimpan & hanya pemilik bisa lihat; pengumuman draf tidak terbit |
 
+## Tes Tahap 9 (`tests/Feature/Finance`)
+
+| File | Yang diuji |
+|---|---|
+| FinanceTest (8) | Jurnal seimbang diterima & tidak seimbang ditolak; penjualan menghasilkan jurnal + HPP; penerimaan barang menghasilkan utang; pengeluaran & pembayaran terjurnal; pembatalan membuat jurnal balik tanpa mengubah jurnal asli; laba rugi dari jurnal; jurnal posted tidak bisa diubah |
+| FinanceExportTest (2) | Ekspor PDF & Excel berhasil untuk Bendahara; pengguna tanpa izin mendapat 403 |
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi

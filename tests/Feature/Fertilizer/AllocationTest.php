@@ -12,6 +12,7 @@ use App\Modules\Fertilizer\Services\AllocationImportService;
 use App\Modules\Fertilizer\Services\FarmerService;
 use App\Modules\Fertilizer\Services\FertilizerStockService;
 use App\Modules\Fertilizer\Services\RedemptionService;
+use App\Modules\Finance\Database\Seeders\FinanceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -30,6 +31,7 @@ class AllocationTest extends TestCase
         parent::setUp();
 
         $this->seed(AccessSeeder::class);
+        $this->seed(FinanceSeeder::class);
 
         $this->petugas = User::factory()->create();
         $this->petugas->assignRole('petugas_pupuk');
@@ -161,6 +163,7 @@ class AllocationTest extends TestCase
 
         $this->assertSame('20000.00', $distribution->total);
         $this->assertSame('8.000', $allocation->fresh()->redeemed_quantity);
+        $this->assertDatabaseHas('journal_entries', ['source_type' => 'fertilizer_distribution', 'source_id' => $distribution->id]);
         $this->assertSame('12.000', $allocation->fresh()->remaining());
         $this->assertSame('92.000', $this->fertilizer->fresh()->stock());
 

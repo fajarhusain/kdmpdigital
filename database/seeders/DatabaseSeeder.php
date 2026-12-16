@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Modules\Core\Database\Seeders\AccessSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
+use App\Modules\Finance\Database\Seeders\FinanceSeeder;
 use App\Modules\LPG\Database\Seeders\LpgSeeder;
 use Illuminate\Database\Seeder;
 
@@ -20,6 +21,7 @@ class DatabaseSeeder extends Seeder
             CoreSeeder::class,
             AccessSeeder::class,
             LpgSeeder::class,
+            FinanceSeeder::class,
         ]);
     }
 }

@@ -2,6 +2,25 @@
 
 Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 
+## [Tahap 9] — 2026-12-16
+
+### Ditambahkan
+- Paket: `barryvdh/laravel-dompdf` ^3.1, `maatwebsite/excel` ^4.0.
+- Tabel `chart_of_accounts`, `cash_accounts`, `journal_entries`, `journal_lines`,
+  `expenses`, `payments`; kolom `cost_price` LPG/pupuk untuk HPP.
+- `JournalService` (double-entry, bcmath, tolak jurnal tidak seimbang, posted tidak dapat
+  diubah, koreksi via jurnal balik), `ExpenseService`, `PaymentService`.
+- Pemetaan akun di `config/kdmp.php`; `FinanceSeeder` (CoA + kas, saldo awal 0).
+- Event + listener jurnal otomatis untuk penjualan minimarket, penerimaan barang,
+  distribusi LPG, penebusan pupuk, dan pembalikannya saat pembatalan.
+- Laporan: neraca saldo, laba rugi, arus kas, buku besar, jurnal umum + dashboard operasional.
+- Ekspor PDF (Dompdf) dan Excel (Maatwebsite) dengan otorisasi.
+- Tes: jurnal seimbang/tidak seimbang, jurnal penjualan + HPP, pembelian, pengeluaran,
+  pembayaran, pembalikan, laba rugi, larangan ubah/hapus, ekspor PDF/Excel + 403.
+
+### Diverifikasi
+- `php artisan test`: 113 lulus (379 assertion); migration SQLite & MySQL; `pint` bersih.
+
 ## [Tahap 8] — 2026-12-16
 
 ### Ditambahkan

@@ -4,6 +4,8 @@ namespace App\Modules\Retail\Services;
 
 use App\Models\User;
 use App\Modules\Core\Services\AuditLogger;
+use App\Modules\Retail\Events\SaleCancelled;
+use App\Modules\Retail\Events\SaleCompleted;
 use App\Modules\Retail\Models\Product;
 use App\Modules\Retail\Models\Sale;
 use App\Modules\Retail\Models\SaleItem;
@@ -66,7 +68,7 @@ class SaleService
             ]);
         }
 
-        return DB::transaction(function () use ($warehouseId, $items, $payments, $idempotencyKey, $cashier, $discountCents, $notes): Sale {
+        $sale = DB::transaction(function () use ($warehouseId, $items, $payments, $idempotencyKey, $cashier, $discountCents, $notes): Sale {
             $normalized = $this->normalizeItems($items);
 
             $productIds = array_column($normalized, 'product_id');
@@ -210,6 +212,10 @@ class SaleService
 
             return $sale->fresh(['items', 'payments']);
         });
+
+        SaleCompleted::dispatch($sale);
+
+        return $sale;
     }
 
     public function cancel(Sale $sale, User $user, string $reason): Sale
@@ -218,7 +224,7 @@ class SaleService
             throw ValidationException::withMessages(['sale' => 'Hanya penjualan selesai yang dapat dibatalkan.']);
         }
 
-        return DB::transaction(function () use ($sale, $user, $reason): Sale {
+        $cancelled = DB::transaction(function () use ($sale, $user, $reason): Sale {
             foreach ($sale->items()->with('product')->get() as $item) {
                 $balance = StockBalance::query()
                     ->where('warehouse_id', $sale->warehouse_id)
@@ -248,6 +254,10 @@ class SaleService
 
             return $sale->fresh();
         });
+
+        SaleCancelled::dispatch($cancelled, $reason);
+
+        return $cancelled;
     }
 
     /**

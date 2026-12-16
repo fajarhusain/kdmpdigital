@@ -4,6 +4,7 @@ namespace Tests\Feature\Retail;
 
 use App\Models\User;
 use App\Modules\Core\Database\Seeders\AccessSeeder;
+use App\Modules\Finance\Database\Seeders\FinanceSeeder;
 use App\Modules\Retail\Models\Product;
 use App\Modules\Retail\Models\ProductCategory;
 use App\Modules\Retail\Models\Sale;
@@ -36,6 +37,7 @@ class RetailInventoryTest extends TestCase
         parent::setUp();
 
         $this->seed(AccessSeeder::class);
+        $this->seed(FinanceSeeder::class);
 
         $category = ProductCategory::create(['name' => 'Sembako']);
         $unit = Unit::create(['name' => 'Pcs', 'symbol' => 'pcs']);

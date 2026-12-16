@@ -4,6 +4,8 @@ namespace App\Modules\LPG\Services;
 
 use App\Models\User;
 use App\Modules\Core\Services\AuditLogger;
+use App\Modules\LPG\Events\LpgDistributed;
+use App\Modules\LPG\Events\LpgDistributionCancelled;
 use App\Modules\LPG\Models\LpgDistribution;
 use App\Modules\LPG\Models\LpgDistributionCorrection;
 use App\Modules\LPG\Models\LpgProduct;
@@ -47,7 +49,7 @@ class DistributionService
             return $existing;
         }
 
-        return DB::transaction(function () use ($registration, $product, $quantity, $idempotencyKey, $user, $notes, $proofPath): LpgDistribution {
+        $distribution = DB::transaction(function () use ($registration, $product, $quantity, $idempotencyKey, $user, $notes, $proofPath): LpgDistribution {
             $registration = LpgRegistration::query()->whereKey($registration->getKey())->lockForUpdate()->firstOrFail();
 
             if (! $registration->isVerified()) {
@@ -113,6 +115,10 @@ class DistributionService
 
             return $distribution->fresh(['registration.person', 'registration.family', 'product']);
         });
+
+        LpgDistributed::dispatch($distribution);
+
+        return $distribution;
     }
 
     public function cancel(LpgDistribution $distribution, User $user, string $reason): LpgDistribution
@@ -121,7 +127,7 @@ class DistributionService
             throw ValidationException::withMessages(['reason' => 'Alasan pembatalan wajib diisi.']);
         }
 
-        return DB::transaction(function () use ($distribution, $user, $reason): LpgDistribution {
+        $cancelled = DB::transaction(function () use ($distribution, $user, $reason): LpgDistribution {
             $distribution = LpgDistribution::query()->whereKey($distribution->getKey())->lockForUpdate()->firstOrFail();
 
             if ($distribution->status === 'dibatalkan') {
@@ -160,6 +166,10 @@ class DistributionService
 
             return $distribution->fresh();
         });
+
+        LpgDistributionCancelled::dispatch($cancelled, $reason);
+
+        return $cancelled;
     }
 
     public function nextAllowedDate(LpgRegistration $registration): ?Carbon

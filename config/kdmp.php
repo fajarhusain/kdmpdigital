@@ -2,6 +2,7 @@
 
 use App\Modules\Core\Providers\CoreServiceProvider;
 use App\Modules\Fertilizer\Providers\FertilizerServiceProvider;
+use App\Modules\Finance\Providers\FinanceServiceProvider;
 use App\Modules\LPG\Providers\LpgServiceProvider;
 use App\Modules\PublicPortal\Providers\PublicPortalServiceProvider;
 use App\Modules\Retail\Providers\RetailServiceProvider;
@@ -36,7 +37,7 @@ return [
         LpgServiceProvider::class,
         FertilizerServiceProvider::class,
         PublicPortalServiceProvider::class,
-        // Tahap 9: App\Modules\Finance\Providers\FinanceServiceProvider::class,
+        FinanceServiceProvider::class,
         // Tahap 9: App\Modules\Reporting\Providers\ReportingServiceProvider::class,
     ],
 
@@ -71,6 +72,27 @@ return [
     'lpg' => [
         'default_max_cylinders' => (int) env('KDMP_LPG_MAX_CYLINDERS', 1),
         'default_period_days' => (int) env('KDMP_LPG_PERIOD_DAYS', 7),
+    ],
+
+    /*
+    | Pemetaan akun untuk jurnal otomatis (kode pada chart_of_accounts).
+    */
+    'finance' => [
+        'mapping' => [
+            'cash' => '1-1001',
+            'inventory_retail' => '1-1101',
+            'inventory_lpg' => '1-1102',
+            'inventory_fertilizer' => '1-1103',
+            'payable' => '2-1001',
+            'sales_retail' => '4-1001',
+            'sales_lpg' => '4-1002',
+            'sales_fertilizer' => '4-1003',
+            'sales_discount' => '4-2001',
+            'cogs_retail' => '5-1001',
+            'cogs_lpg' => '5-1002',
+            'cogs_fertilizer' => '5-1003',
+            'other_income' => '7-1001',
+        ],
     ],
 
     /*

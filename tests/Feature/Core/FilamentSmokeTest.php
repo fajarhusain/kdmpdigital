@@ -71,6 +71,15 @@ class FilamentSmokeTest extends TestCase
             '/admin/announcements',
             '/admin/announcements/create',
             '/admin/complaints',
+            '/admin/chart-of-accounts',
+            '/admin/chart-of-accounts/create',
+            '/admin/cash-accounts',
+            '/admin/journal-entries',
+            '/admin/expenses',
+            '/admin/expenses/create',
+            '/admin/payments',
+            '/admin/payments/create',
+            '/admin/finance-report-page',
             '/admin/lpg-report-page',
         ];
 
