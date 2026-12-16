@@ -2,6 +2,25 @@
 
 Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 
+## [Tahap 4] — 2026-12-16
+
+### Ditambahkan
+- Modul Retail: kategori, satuan, produk (SKU/barcode), pemasok, gudang.
+- Pembelian: purchase order + item, penerimaan barang (sebagian/penuh), retur pembelian.
+- Persediaan: `stock_balances` unik per gudang-produk, `stock_movements`, transfer antar gudang,
+  stock opname, kartu stok, peringatan stok minimum.
+- POS: halaman kasir (Livewire) — cari/scan, keranjang, diskon dengan otorisasi supervisor,
+  tunai/non-tunai, kembalian, struk cetak 80 mm.
+- Penjualan: idempotency key, lock stok, snapshot harga pokok, pembatalan teraudit, retur penjualan.
+- Laporan minimarket berbasis transaksi: harian, produk terlaris, laba kotor, stok menipis,
+  total pembelian & retur, dengan filter tanggal.
+- Tes: 10 kasus transaksi/persediaan + 2 tes halaman POS, termasuk uji konkurensi MySQL.
+
+### Diverifikasi
+- `php artisan test`: 70 lulus (210 assertion); migration SQLite & MySQL.
+- Uji konkurensi MySQL `tests/Concurrency/sale_concurrency.php`: dua proses menjual stok terakhir →
+  tepat satu berhasil, stok akhir 0.
+
 ## [Tahap 3] — 2026-12-16
 
 ### Ditambahkan

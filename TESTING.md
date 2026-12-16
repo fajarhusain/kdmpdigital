@@ -51,6 +51,22 @@ dipertahankan sebagai smoke test HTTP dan unit test dasar.
 | PeopleTest (10) | NIK terenkripsi & tidak ada plaintext; duplikasi NIK/KK ditolak; anggota ganda ditolak; koreksi identitas wajib alasan + tercatat; verifikasi manual teraudit; pencarian nama/NIK; masyarakat hanya melihat data sendiri; dokumen privat + signed URL + otorisasi; tipe berkas berbahaya ditolak |
 | FilamentSmokeTest (1) | Seluruh halaman admin tahap 2–3 merender tanpa error |
 
+## Tes Tahap 4 (`tests/Feature/Retail`)
+
+| File | Yang diuji |
+|---|---|
+| RetailInventoryTest (11) | Penjualan mengurangi stok & mencatat pembayaran; stok tidak boleh negatif; idempotency; diskon butuh supervisor; retur penjualan mengembalikan stok; penerimaan pembelian; transfer & opname; retur pembelian; laporan dari transaksi; pembatalan teraudit |
+| PosPageTest (2) | Kasir menyelesaikan penjualan lewat halaman POS dan mencetak struk; pengguna tanpa izin ditolak |
+
+Uji konkurensi (MySQL, bukan SQLite):
+
+```bash
+DB_CONNECTION=mysql DB_DATABASE=kdmp_concurrency php artisan migrate:fresh --force
+DB_CONNECTION=mysql DB_DATABASE=kdmp_concurrency php tests/Concurrency/sale_concurrency.php
+```
+
+Hasil: `success | failed: Stok ... tidak mencukupi`, 1 penjualan, stok akhir 0.
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi

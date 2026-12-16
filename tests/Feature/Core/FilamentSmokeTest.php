@@ -39,6 +39,19 @@ class FilamentSmokeTest extends TestCase
             '/admin/audit-logs',
             '/admin/login-histories',
             '/admin/profile',
+            '/admin/product-categories',
+            '/admin/products',
+            '/admin/products/create',
+            '/admin/units',
+            '/admin/suppliers',
+            '/admin/warehouses',
+            '/admin/purchase-orders',
+            '/admin/purchase-orders/create',
+            '/admin/stock-balances',
+            '/admin/sales',
+            '/admin/pos-page',
+            '/admin/retail-report-page',
+            '/admin/stock-movements',
         ];
 
         foreach ($pages as $page) {

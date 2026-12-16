@@ -24,7 +24,8 @@ class AccessSeeder extends Seeder
         'admin_koperasi' => [
             'panel.access', 'user.view', 'user.manage', 'business_unit.manage', 'settings.manage',
             'people.view', 'people.create', 'people.update', 'people.verify', 'people.document.view',
-            'people.nik.view', 'retail.report.view', 'lpg.registration.view', 'lpg.report.view',
+            'people.nik.view', 'retail.report.view', 'retail.sale.view', 'retail.sale.cancel',
+            'lpg.registration.view', 'lpg.report.view',
             'fertilizer.report.view', 'announcement.manage', 'complaint.reply',
         ],
         'bendahara' => [
@@ -35,7 +36,7 @@ class AccessSeeder extends Seeder
         'manajer_gerai' => [
             'panel.access', 'retail.product.manage', 'retail.purchase.manage', 'retail.stock.manage',
             'retail.pos.use', 'retail.sale.view', 'retail.return.create', 'retail.report.view',
-            'retail.discount.approve',
+            'retail.discount.approve', 'retail.sale.cancel',
         ],
         'kasir_minimarket' => ['panel.access', 'retail.pos.use', 'retail.sale.view'],
         'petugas_gudang' => [
