@@ -2,6 +2,34 @@
 
 Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 
+## [Tahap 10] — 2026-12-16
+
+### Ditambahkan
+- Middleware `SecurityHeaders` (nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy,
+  COOP, HSTS saat HTTPS, CSP) + tes.
+- Perintah `kdmp:backup` (SQLite/MySQL, enkripsi APP_KEY, retensi) dan `kdmp:restore`
+  (destruktif, wajib `--force`) + tes backup/restore.
+- Audit log menyimpan URL tanpa query string (mencegah NIK/token masuk log) + tes.
+- `DemoSeeder` berlabel SIMULASI: data warga, produk, stok, registrasi & distribusi LPG,
+  petani; banner SIMULASI di portal dan panel. Tidak berjalan di produksi.
+- Indeks tambahan untuk laporan alokasi & distribusi pupuk.
+- `phpunit.xml` memory limit 512M agar seluruh suite stabil.
+- Dokumentasi: SECURITY (kontrol + risiko terbuka), DEPLOYMENT (backup/restore, OCR queue,
+  create super admin, larangan DemoSeeder), README status akhir, TESTING hasil menyeluruh.
+
+### Diverifikasi
+- SQLite: 117 tes / 394 assertion lulus.
+- MySQL 8.4 (`kdmp_test`): 117 tes lulus.
+- Uji konkurensi MySQL: penjualan stok terakhir, kuota LPG, dan alokasi pupuk — masing-masing
+  tepat satu transaksi berhasil.
+- `vendor/bin/pint --test`: bersih.
+- `php artisan migrate:fresh --seed` + `DemoSeeder` berjalan dan menampilkan data SIMULASI.
+
+### Risiko tersisa (jujur)
+- CSP masih mengizinkan inline/eval (kebutuhan Filament/Livewire).
+- Belum ada 2FA staf dan uji penetrasi pihak ketiga.
+- Kebijakan retensi/penghapusan data pribadi menunggu keputusan pengurus.
+
 ## [Tahap 9] — 2026-12-16
 
 ### Ditambahkan

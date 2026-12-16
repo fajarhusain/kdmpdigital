@@ -23,7 +23,7 @@ kelak dibangun di atas akses dan dokumentasi resmi.
 | 7 | Pupuk bersubsidi (petani, alokasi, penebusan) | **Selesai & terverifikasi** |
 | 8 | Portal masyarakat | **Selesai & terverifikasi** |
 | 9 | Keuangan, akuntansi, laporan | **Selesai & terverifikasi** |
-| 10 | Pengujian menyeluruh, audit keamanan, deployment | Belum |
+| 10 | Pengujian menyeluruh, audit keamanan, deployment | **Selesai & terverifikasi** (lihat catatan) |
 
 ## Teknologi
 
@@ -40,6 +40,31 @@ php artisan test
 ```
 
 Panduan lengkap: [INSTALLATION.md](INSTALLATION.md).
+
+Data demo berlabel **SIMULASI** (jangan di produksi):
+
+```bash
+php artisan migrate:fresh --seed
+php artisan db:seed --class=DemoSeeder
+```
+
+Akun staf dibuat tanpa password bawaan:
+
+```bash
+php artisan kdmp:create-super-admin
+```
+
+Backup terenkripsi & restore teruji:
+
+```bash
+php artisan kdmp:backup
+php artisan kdmp:restore backups/<berkas>.enc --force
+```
+
+## Catatan penyelesaian Tahap 10
+Seluruh 117 tes lulus di SQLite dan MySQL (117 tes, 394 assertion), termasuk uji konkurensi
+stok/kuota/alokasi di MySQL. Risiko yang masih terbuka dan perlu tindakan sebelum produksi
+tercatat di [SECURITY.md](SECURITY.md) §6 (CSP nonce, 2FA staf, kebijakan retensi data).
 
 ## Dokumentasi
 

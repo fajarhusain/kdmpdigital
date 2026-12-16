@@ -4,6 +4,7 @@ namespace App\Modules\Core\Services;
 
 use App\Modules\Core\Models\AuditLog;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -50,8 +51,17 @@ class AuditLogger
             'description' => $description,
             'ip_address' => $request?->ip(),
             'user_agent' => $request ? mb_substr((string) $request->userAgent(), 0, 255) : null,
-            'url' => $request && ! app()->runningInConsole() ? mb_substr($request->fullUrl(), 0, 500) : null,
+            'url' => $request && ! app()->runningInConsole() ? mb_substr($this->safeUrl($request), 0, 500) : null,
         ]);
+    }
+
+    /**
+     * Simpan hanya path tanpa query string agar NIK/token yang mungkin
+     * berada di URL tidak pernah masuk audit log.
+     */
+    private function safeUrl(Request $request): string
+    {
+        return $request->url();
     }
 
     /**

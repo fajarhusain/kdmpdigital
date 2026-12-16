@@ -2,9 +2,11 @@
 
 namespace App\Modules\Core\Providers;
 
+use App\Modules\Core\Console\Commands\BackupDatabaseCommand;
 use App\Modules\Core\Console\Commands\CheckEnvironmentCommand;
 use App\Modules\Core\Console\Commands\CreateSuperAdminCommand;
 use App\Modules\Core\Console\Commands\GenerateIdentityKeyCommand;
+use App\Modules\Core\Console\Commands\RestoreDatabaseCommand;
 use App\Modules\Core\Listeners\PreventInactiveLogin;
 use App\Modules\Core\Listeners\RecordLoginHistory;
 use App\Modules\Core\Models\Document;
@@ -64,6 +66,8 @@ class CoreServiceProvider extends ServiceProvider
             $this->commands([
                 CheckEnvironmentCommand::class,
                 CreateSuperAdminCommand::class,
+                BackupDatabaseCommand::class,
+                RestoreDatabaseCommand::class,
                 GenerateIdentityKeyCommand::class,
             ]);
         }

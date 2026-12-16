@@ -7,16 +7,15 @@ app/
 ├── Models/User.php                     # + Auditable, unit usaha, status aktif
 ├── Providers/ModuleServiceProvider.php # mendaftarkan modul dari config/kdmp.php
 ├── Modules/
-│   ├── Core/                           # ✅ Tahap 1
-│   │   ├── Concerns/Auditable.php
-│   │   ├── Console/Commands/{CheckEnvironmentCommand,GenerateIdentityKeyCommand}.php
-│   │   ├── Database/Migrations/        # 5 migration inti
-│   │   ├── Database/Seeders/CoreSeeder.php
-│   │   ├── Models/{AuditLog,BusinessUnit,Setting}.php
-│   │   ├── Providers/CoreServiceProvider.php
-│   │   └── Services/{AuditLogger,IdentityProtector,SettingService}.php
-│   ├── Retail/ LPG/ Fertilizer/ Finance/ PublicPortal/ Reporting/ Integration/   # ⏳ README rencana
-└── Services/{Inventory,Quota,OCR,Finance,Reporting}/                             # ⏳ layanan lintas modul
+│   ├── Core/          # ✅ identitas, keluarga, dokumen, audit, login, backup, OCR job
+│   ├── Retail/        # ✅ master, pembelian, persediaan, POS, retur, laporan
+│   ├── LPG/           # ✅ registrasi, kuota, distribusi, stok, laporan
+│   ├── Fertilizer/    # ✅ petani, alokasi/impor, penebusan, stok, laporan
+│   ├── PublicPortal/  # ✅ halaman publik, auth masyarakat, dashboard, pengaduan
+│   ├── Finance/       # ✅ CoA, kas/bank, jurnal, beban, pembayaran, laporan, ekspor
+│   ├── Reporting/     # ⏳ modul terpisah belum diperlukan (laporan ada di modul masing-masing)
+│   └── Integration/   # ⏳ menunggu akses resmi (tidak ada API palsu)
+└── Services/OCR/      # ✅ kontrak driver + Tesseract lokal + fake untuk tes
 config/kdmp.php
 ```
 

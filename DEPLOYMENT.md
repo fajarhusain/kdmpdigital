@@ -18,7 +18,10 @@ npm ci && npm run build
 cp .env.example .env   # isi nilai produksi; JANGAN commit
 php artisan key:generate && php artisan kdmp:identity-key
 chmod -R 775 storage bootstrap/cache && chgrp -R www-data storage bootstrap/cache
-php artisan migrate --force --seed
+php artisan migrate --force
+php artisan db:seed          # referensi (unit usaha, role/permission, CoA, produk LPG awal)
+# JANGAN: php artisan db:seed --class=DemoSeeder  (data SIMULASI, khusus demo)
+php artisan kdmp:create-super-admin
 php artisan config:cache route:cache view:cache
 php artisan kdmp:check-environment
 ```
@@ -76,17 +79,32 @@ stdout_logfile=/var/log/kdmp-queue.log
 * * * * * cd /var/www/kdmp/current && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-## 6. Backup
-- Database harian: `mysqldump --single-transaction kdmp_mangunrekso | gzip | openssl enc -aes-256-cbc -pbkdf2 -pass file:/root/.kdmp-backup-pass > /backup/kdmp-$(date +%F).sql.gz.enc`
-- Dokumen privat: `storage/app/private` dicadangkan terenkripsi.
-- Simpan salinan di luar server; uji restore bulanan.
-- `APP_KEY` dan `KDMP_IDENTITY_HMAC_KEY` dicadangkan terpisah dari backup data.
+## 6. Backup & restore
+- Backup terenkripsi bawaan: `php artisan kdmp:backup` (SQLite: salin berkas; MySQL: `mysqldump`).
+  Berkas disimpan di `storage/app/private/backups` dan dienkripsi dengan APP_KEY.
+  Retensi: `KDMP_BACKUP_RETENTION_DAYS` (default 14 hari).
+- Restore (destruktif): `php artisan kdmp:restore backups/<berkas>.enc --force`.
+  Hentikan queue worker dan aplikasi sebelum restore; uji restore minimal bulanan.
+- Jadwal harian (crontab www-data):
+  ```
+  15 2 * * * cd /var/www/kdmp/current && php artisan kdmp:backup >> /var/log/kdmp-backup.log 2>&1
+  ```
+- Dokumen privat: `storage/app/private` dicadangkan terenkripsi terpisah.
+- `APP_KEY` dan `KDMP_IDENTITY_HMAC_KEY` dicadangkan terpisah dari backup data —
+  tanpa APP_KEY, backup tidak dapat didekripsi.
+- **Jangan** menjalankan `DemoSeeder` di produksi (data SIMULASI). Seeder utama aman
+  (hanya referensi, tanpa akun/password bawaan).
 
-## 7. Monitoring
+## 7. Queue & OCR
+OCR dokumen dijalankan lewat queue (`ProcessDocumentOcr`). Pastikan Supervisor berjalan.
+Default driver `KDMP_OCR_DRIVER=tesseract` dengan binary `tesseract` + bahasa `ind`
+terpasang di server, sehingga dokumen tidak dikirim ke pihak ketiga.
+
+## 8. Monitoring
 `storage/logs/laravel.log` (rotasi harian, `LOG_CHANNEL=daily`), log Nginx, log queue.
 Pastikan log tidak memuat data pribadi.
 
-## 8. Pembaruan
+## 9. Pembaruan
 ```bash
 php artisan down
 git pull && composer install --no-dev -o && npm ci && npm run build

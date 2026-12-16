@@ -75,6 +75,13 @@ return [
     ],
 
     /*
+    | Backup terenkripsi (perintah kdmp:backup / kdmp:restore).
+    */
+    'backup' => [
+        'retention_days' => (int) env('KDMP_BACKUP_RETENTION_DAYS', 14),
+    ],
+
+    /*
     | Pemetaan akun untuk jurnal otomatis (kode pada chart_of_accounts).
     */
     'finance' => [

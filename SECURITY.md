@@ -14,12 +14,14 @@ Security by design, least privilege, data minimization, dan pencatatan aktivitas
 | Masking NIK/KK | ✅ |
 | Audit log append-only + redaksi otomatis | ✅ |
 | Disk dokumen privat + pemeriksaan di `kdmp:check-environment` | ✅ konfigurasi; rute akses terotorisasi Tahap 3 |
-| Validasi MIME & ukuran file | ⏳ Tahap 3 (batas di `config/kdmp.php`) |
-| RBAC, Policy, Middleware, kepemilikan data | ⏳ Tahap 2 |
-| Rate limiting login & endpoint sensitif | ⏳ Tahap 2 |
-| Riwayat login | ⏳ Tahap 2 |
-| Idempotency + row locking transaksi | ⏳ Tahap 4–7 |
-| Backup & restore | 📄 prosedur di DEPLOYMENT.md |
+| Validasi MIME & ukuran file (finfo, bukan ekstensi) | ✅ `DocumentService` |
+| RBAC, Policy, Middleware, kepemilikan data | ✅ role/permission Spatie + Policy + isolasi data |
+| Rate limiting login & endpoint sensitif | ✅ Filament 5/menit, portal 5/menit, kunci per email+IP |
+| Riwayat login | ✅ `login_histories` (tanpa password) |
+| Idempotency + row locking transaksi | ✅ POS, LPG, pupuk (+ uji konkurensi MySQL) |
+| Header keamanan (CSP, HSTS, X-Frame-Options, nosniff) | ✅ middleware `SecurityHeaders` |
+| Backup terenkripsi & restore teruji | ✅ `kdmp:backup`, `kdmp:restore` (uji otomatis) |
+| Audit log tanpa query string | ✅ URL disimpan hanya path |
 
 ## 3. Data identitas
 - Disimpan: `*_encrypted` (AES-256-CBC + HMAC via APP_KEY) dan `*_hash`
@@ -50,9 +52,20 @@ konsultasikan dengan pihak yang berwenang):
   pemrosesan data; opsi lokal (mis. Tesseract) lebih aman.
 - **Insiden**: siapkan prosedur pemberitahuan kegagalan pelindungan data.
 
-## 6. Pengembangan & pengujian
+## 6. Risiko yang masih terbuka
+- CSP saat ini mengizinkan `'unsafe-inline'` dan `'unsafe-eval'` karena panel Filament/Livewire
+  membutuhkannya. Sebelum produksi: ganti dengan nonce/hash dan uji ulang panel.
+- OCR default memakai Tesseract lokal (dokumen tidak keluar server). Jika memilih penyedia
+  OCR pihak ketiga, wajib perjanjian pemrosesan data dan persetujuan subjek data.
+- Tampilan NIK penuh untuk role berwenang belum memiliki UI khusus; saat ini UI selalu
+  menampilkan versi tersamar. Jika dibutuhkan, tambahkan aksi eksplisit + audit.
+- Belum ada 2FA untuk akun staf. Disarankan untuk Super Admin/Bendahara.
+- Retensi dokumen/audio dan prosedur penghapusan data pribadi masih menunggu keputusan pengurus.
+- Uji penetrasi pihak ketiga belum dilakukan.
+
+## 7. Pengembangan & pengujian
 - Dilarang memakai KTP/KK/NIK asli. Gunakan nomor fiktif berawalan `9999`.
 - Jangan commit `.env`, dump database, atau dokumen identitas.
 
-## 7. Melaporkan kerentanan
+## 8. Melaporkan kerentanan
 Laporkan ke pengurus/pengelola sistem KDMP secara privat (kontak: *perlu diisi*).

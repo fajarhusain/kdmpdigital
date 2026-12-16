@@ -8,6 +8,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
+    @if (\App\Modules\Core\Models\Setting::query()->where('group', 'demo')->where('key', 'active')->value('value') === '1')
+        <div class="bg-amber-100 px-4 py-2 text-center text-xs font-semibold text-amber-900">
+            DATA SIMULASI — bukan data operasional nyata.
+        </div>
+    @endif
     <header class="bg-[#123B70] text-white">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
             <a href="{{ route('portal.home') }}" class="flex items-center gap-3">

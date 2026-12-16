@@ -109,6 +109,24 @@ Konkurensi penebusan: `tests/Concurrency/fertilizer_redemption_concurrency.php` 
 | FinanceTest (8) | Jurnal seimbang diterima & tidak seimbang ditolak; penjualan menghasilkan jurnal + HPP; penerimaan barang menghasilkan utang; pengeluaran & pembayaran terjurnal; pembatalan membuat jurnal balik tanpa mengubah jurnal asli; laba rugi dari jurnal; jurnal posted tidak bisa diubah |
 | FinanceExportTest (2) | Ekspor PDF & Excel berhasil untuk Bendahara; pengguna tanpa izin mendapat 403 |
 
+## Tes Tahap 10
+
+| File | Yang diuji |
+|---|---|
+| Security/SecurityHeadersTest (2) | Header keamanan (nosniff, X-Frame-Options, Referrer-Policy, CSP); akun nonaktif ditolak di `/admin` |
+| Security/AuditUrlTest (1) | URL audit log tidak memuat query string (NIK/token) |
+| Operations/BackupRestoreTest (2) | Backup terenkripsi (tidak terbaca plaintext), restore mengembalikan isi database, restore wajib `--force` |
+
+Verifikasi menyeluruh:
+
+```bash
+php artisan test                                        # 117 lulus (SQLite)
+DB_CONNECTION=mysql DB_DATABASE=kdmp_test php vendor/bin/phpunit   # 117 lulus (MySQL)
+php tests/Concurrency/sale_concurrency.php              # MySQL: 1 penjualan berhasil
+php tests/Concurrency/lpg_distribution_concurrency.php  # MySQL: 1 distribusi berhasil
+php tests/Concurrency/fertilizer_redemption_concurrency.php # MySQL: 1 penebusan berhasil
+```
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi
