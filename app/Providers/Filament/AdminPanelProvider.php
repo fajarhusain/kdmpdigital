@@ -41,6 +41,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login(Login::class)
+            ->passwordReset()
             ->brandName('KDMP DIGITAL')
             ->colors([
                 'primary' => Color::hex('#2563EB'),

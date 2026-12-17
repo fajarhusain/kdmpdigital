@@ -32,7 +32,9 @@ Format mengikuti Keep a Changelog. Tanggal dalam WIB.
   `Cache-Control: no-store`, dan tercatat di audit (`person.nik.viewed`).
 - `kdmp:check-environment` memeriksa APP_DEBUG produksi, cookie secure, dan enkripsi sesi.
 - Jadwal harian `kdmp:backup` (02:15) di `routes/console.php`.
-- Tes menjadi 121 (409 assertion).
+- Reset password: token broker di panel Filament dan portal masyarakat (halaman lupa/reset,
+  rate limit 3 permintaan/5 menit), password lama diganti dan token dihapus.
+- Tes menjadi 124 (418 assertion).
 
 ### Risiko tersisa (jujur)
 - CSP panel masih mengizinkan inline/eval (kebutuhan Filament/Livewire); halaman publik sudah ketat.

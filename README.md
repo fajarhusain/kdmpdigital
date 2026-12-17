@@ -62,7 +62,7 @@ php artisan kdmp:restore backups/<berkas>.enc --force
 ```
 
 ## Catatan penyelesaian Tahap 10
-Seluruh 121 tes lulus di SQLite dan MySQL (121 tes, 409 assertion), termasuk uji konkurensi
+Seluruh 124 tes lulus di SQLite dan MySQL (124 tes, 418 assertion), termasuk uji konkurensi
 stok/kuota/alokasi di MySQL. Risiko yang masih terbuka dan perlu tindakan sebelum produksi
 tercatat di [SECURITY.md](SECURITY.md) §6 (CSP nonce, 2FA staf, kebijakan retensi data).
 

@@ -20,6 +20,10 @@ Route::middleware('web')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('portal.login.store');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('portal.register');
     Route::post('/register', [AuthController::class, 'register'])->name('portal.register.store');
+    Route::get('/lupa-password', [AuthController::class, 'showForgotPassword'])->name('portal.password.request');
+    Route::post('/lupa-password', [AuthController::class, 'sendResetLink'])->name('portal.password.email');
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('portal.password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('portal.password.store');
 
     Route::middleware(['auth'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('portal.logout');

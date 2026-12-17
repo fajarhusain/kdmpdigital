@@ -7,6 +7,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
@@ -79,6 +80,60 @@ class AuthController
 
         return redirect()->route('portal.account')
             ->with('status', 'Akun berhasil dibuat. Lengkapi data keluarga melalui pengurus untuk verifikasi.');
+    }
+
+    public function showForgotPassword(): View
+    {
+        return view('public.forgot-password');
+    }
+
+    public function sendResetLink(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['email' => ['required', 'email']]);
+
+        $key = 'portal-forgot:'.$request->ip();
+        if (RateLimiter::tooManyAttempts($key, 3)) {
+            throw ValidationException::withMessages([
+                'email' => 'Terlalu banyak permintaan. Coba lagi nanti.',
+            ]);
+        }
+        RateLimiter::hit($key, 300);
+
+        $status = PasswordBroker::sendResetLink($data);
+
+        return back()->with('status', __($status));
+    }
+
+    public function showResetPassword(Request $request, string $token): View
+    {
+        return view('public.reset-password', [
+            'token' => $token,
+            'email' => (string) $request->query('email', ''),
+        ]);
+    }
+
+    public function resetPassword(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'confirmed', Password::min(12)],
+        ]);
+
+        $status = PasswordBroker::reset($data, function (User $user, string $password): void {
+            $user->forceFill([
+                'password' => $password,
+                'remember_token' => Str::random(60),
+            ])->save();
+
+            Auth::login($user);
+        });
+
+        if ($status === PasswordBroker::PASSWORD_RESET) {
+            return redirect()->route('portal.account')->with('status', __($status));
+        }
+
+        throw ValidationException::withMessages(['email' => __($status)]);
     }
 
     public function logout(Request $request): RedirectResponse
