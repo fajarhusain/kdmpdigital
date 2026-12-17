@@ -25,8 +25,17 @@ Format mengikuti Keep a Changelog. Tanggal dalam WIB.
 - `vendor/bin/pint --test`: bersih.
 - `php artisan migrate:fresh --seed` + `DemoSeeder` berjalan dan menampilkan data SIMULASI.
 
+### Ditambahkan (perbaikan pasca-audit, hari yang sama)
+- CSP dipisah: halaman publik ketat (`script-src 'self'`), panel Filament tetap longgar terdokumentasi.
+- Persetujuan PDP wajib saat registrasi portal (`privacy_consent`, disimpan `privacy_consented_at`).
+- Rute `people.nik` untuk menampilkan NIK lengkap hanya dengan izin `people.nik.view`,
+  `Cache-Control: no-store`, dan tercatat di audit (`person.nik.viewed`).
+- `kdmp:check-environment` memeriksa APP_DEBUG produksi, cookie secure, dan enkripsi sesi.
+- Jadwal harian `kdmp:backup` (02:15) di `routes/console.php`.
+- Tes menjadi 121 (409 assertion).
+
 ### Risiko tersisa (jujur)
-- CSP masih mengizinkan inline/eval (kebutuhan Filament/Livewire).
+- CSP panel masih mengizinkan inline/eval (kebutuhan Filament/Livewire); halaman publik sudah ketat.
 - Belum ada 2FA staf dan uji penetrasi pihak ketiga.
 - Kebijakan retensi/penghapusan data pribadi menunggu keputusan pengurus.
 

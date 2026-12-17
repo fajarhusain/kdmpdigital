@@ -69,6 +69,7 @@ class User extends Authenticatable implements FilamentUser
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
             'deactivated_at' => 'datetime',
+            'privacy_consented_at' => 'datetime',
             'is_active' => 'boolean',
             'password' => 'hashed',
         ];

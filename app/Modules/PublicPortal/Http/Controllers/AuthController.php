@@ -60,6 +60,7 @@ class AuthController
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['nullable', 'string', 'max:20'],
             'password' => ['required', 'confirmed', Password::min(12)],
+            'privacy_consent' => ['accepted'],
         ]);
 
         $user = User::create([
@@ -70,6 +71,7 @@ class AuthController
             'is_active' => true,
         ]);
 
+        $user->forceFill(['privacy_consented_at' => now()])->save();
         $user->assignRole('masyarakat');
 
         Auth::login($user);

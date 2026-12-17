@@ -19,7 +19,9 @@ Security by design, least privilege, data minimization, dan pencatatan aktivitas
 | Rate limiting login & endpoint sensitif | ✅ Filament 5/menit, portal 5/menit, kunci per email+IP |
 | Riwayat login | ✅ `login_histories` (tanpa password) |
 | Idempotency + row locking transaksi | ✅ POS, LPG, pupuk (+ uji konkurensi MySQL) |
-| Header keamanan (CSP, HSTS, X-Frame-Options, nosniff) | ✅ middleware `SecurityHeaders` |
+| Header keamanan (CSP, HSTS, X-Frame-Options, nosniff) | ✅ CSP ketat untuk halaman publik; panel memakai kebijakan lebih longgar |
+| Persetujuan PDP saat registrasi | ✅ checkbox wajib + `privacy_consented_at` |
+| Tampilan NIK lengkap | ✅ rute khusus izin `people.nik.view`, tanpa cache, tercatat audit |
 | Backup terenkripsi & restore teruji | ✅ `kdmp:backup`, `kdmp:restore` (uji otomatis) |
 | Audit log tanpa query string | ✅ URL disimpan hanya path |
 
@@ -53,13 +55,13 @@ konsultasikan dengan pihak yang berwenang):
 - **Insiden**: siapkan prosedur pemberitahuan kegagalan pelindungan data.
 
 ## 6. Risiko yang masih terbuka
-- CSP saat ini mengizinkan `'unsafe-inline'` dan `'unsafe-eval'` karena panel Filament/Livewire
-  membutuhkannya. Sebelum produksi: ganti dengan nonce/hash dan uji ulang panel.
+- Halaman publik memakai CSP ketat (`script-src 'self'`). Panel admin masih mengizinkan
+  `'unsafe-inline'`/`'unsafe-eval'` karena Filament/Livewire; ganti dengan nonce/hash sebelum
+  produksi dan uji ulang panel.
 - OCR default memakai Tesseract lokal (dokumen tidak keluar server). Jika memilih penyedia
   OCR pihak ketiga, wajib perjanjian pemrosesan data dan persetujuan subjek data.
-- Tampilan NIK penuh untuk role berwenang belum memiliki UI khusus; saat ini UI selalu
-  menampilkan versi tersamar. Jika dibutuhkan, tambahkan aksi eksplisit + audit.
-- Belum ada 2FA untuk akun staf. Disarankan untuk Super Admin/Bendahara.
+- Belum ada 2FA untuk akun staf. Disarankan untuk Super Admin/Bendahara (Filament mendukung
+  app authentication, belum diaktifkan agar alur login tidak berubah tanpa persetujuan pengurus).
 - Retensi dokumen/audio dan prosedur penghapusan data pribadi masih menunggu keputusan pengurus.
 - Uji penetrasi pihak ketiga belum dilakukan.
 

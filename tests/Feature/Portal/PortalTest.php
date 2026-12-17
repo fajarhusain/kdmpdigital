@@ -36,6 +36,7 @@ class PortalTest extends TestCase
             'phone' => '081200000002',
             'password' => 'kata-sandi-panjang-123',
             'password_confirmation' => 'kata-sandi-panjang-123',
+            'privacy_consent' => '1',
         ])->assertRedirect('/akun');
 
         $user = User::query()->where('email', 'warga.baru@example.test')->firstOrFail();
@@ -43,6 +44,19 @@ class PortalTest extends TestCase
         $this->assertAuthenticatedAs($user);
         $this->assertTrue($user->hasRole('masyarakat'));
         $this->assertNotSame('kata-sandi-panjang-123', $user->password);
+        $this->assertNotNull($user->privacy_consented_at);
+    }
+
+    public function test_registration_requires_privacy_consent(): void
+    {
+        $this->post('/register', [
+            'name' => 'Tanpa Persetujuan',
+            'email' => 'tanpa.persetujuan@example.test',
+            'password' => 'kata-sandi-panjang-123',
+            'password_confirmation' => 'kata-sandi-panjang-123',
+        ])->assertSessionHasErrors('privacy_consent');
+
+        $this->assertDatabaseMissing('users', ['email' => 'tanpa.persetujuan@example.test']);
     }
 
     public function test_inactive_user_cannot_login_to_portal(): void

@@ -85,6 +85,20 @@ class CheckEnvironmentCommand extends Command
 
         $rows[] = ['Queue', (string) config('queue.default'), config('queue.default') !== 'sync'];
 
+        $isProduction = app()->environment('production');
+        $debug = (bool) config('app.debug');
+        $rows[] = ['APP_DEBUG (produksi)', $debug ? 'AKTIF — WAJIB dimatikan' : 'nonaktif', ! ($isProduction && $debug)];
+
+        if ($isProduction && $debug) {
+            $critical = true;
+        }
+
+        $sessionSecure = (bool) config('session.secure');
+        $rows[] = ['Session secure cookie', $sessionSecure ? 'aktif' : 'nonaktif', ! $isProduction || $sessionSecure];
+
+        $sessionEncrypt = (bool) config('session.encrypt');
+        $rows[] = ['Session terenkripsi', $sessionEncrypt ? 'aktif' : 'nonaktif', ! $isProduction || $sessionEncrypt];
+
         $this->table(
             ['Pemeriksaan', 'Hasil', 'Status'],
             array_map(fn ($r) => [$r[0], $r[1], $r[2] ? 'OK' : 'PERLU TINDAKAN'], $rows),

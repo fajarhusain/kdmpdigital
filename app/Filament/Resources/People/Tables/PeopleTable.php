@@ -39,6 +39,13 @@ class PeopleTable
                     ->options(['pending' => 'Menunggu', 'verified' => 'Terverifikasi', 'rejected' => 'Ditolak']),
             ])
             ->recordActions([
+                Action::make('viewNik')
+                    ->label('Lihat NIK')
+                    ->icon('heroicon-o-eye')
+                    ->color('gray')
+                    ->visible(fn (): bool => auth()->user()?->can('people.nik.view') ?? false)
+                    ->url(fn ($record): string => route('people.nik', $record))
+                    ->openUrlInNewTab(),
                 Action::make('verify')
                     ->label('Verifikasi')
                     ->icon('heroicon-o-check-badge')

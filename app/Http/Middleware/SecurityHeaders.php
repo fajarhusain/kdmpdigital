@@ -28,12 +28,19 @@ class SecurityHeaders
         }
 
         if (! $response->headers->has('Content-Security-Policy')) {
-            $response->headers->set(
-                'Content-Security-Policy',
-                "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; ".
-                "script-src 'self' 'unsafe-inline' 'unsafe-eval'; font-src 'self' data:; ".
-                "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
-            );
+            $isAdmin = $request->is('admin') || $request->is('admin/*')
+                || $request->is('livewire/*') || $request->is('filament/*');
+
+            // Panel Filament/Livewire membutuhkan inline/eval. Halaman publik
+            // memakai CSP ketat karena hanya memuat aset dari origin sendiri.
+            $csp = $isAdmin
+                ? "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; ".
+                  "script-src 'self' 'unsafe-inline' 'unsafe-eval'; font-src 'self' data:; ".
+                  "connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+                : "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; ".
+                  "font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
+
+            $response->headers->set('Content-Security-Policy', $csp);
         }
 
         return $response;
