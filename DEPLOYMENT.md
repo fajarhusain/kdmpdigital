@@ -1,7 +1,30 @@
 # DEPLOYMENT — KDMP DIGITAL
 
-> Jangan melakukan deployment produksi, mengubah DNS, atau menghapus data tanpa
-> persetujuan eksplisit pemilik sistem. Produksi hanya setelah UAT.
+> Deployment produksi, perubahan DNS, atau penghapusan data hanya dengan persetujuan
+> eksplisit pemilik sistem. Produksi hanya setelah UAT.
+
+## 0. Platform: mengapa BUKAN Vercel
+Vercel tidak menjalankan PHP/Laravel secara native dan tidak menyediakan:
+- proses PHP-FPM/Nginx jangka panjang,
+- queue worker + scheduler untuk OCR dan backup,
+- disk privat persisten untuk KTP/KK/bukti transaksi,
+- binary Tesseract lokal untuk OCR.
+
+Memaksakan Laravel ke Vercel akan menghasilkan aplikasi yang tidak berfungsi
+(dokumen hilang saat cold start, OCR/queue tidak jalan, sesi/DB tidak stabil).
+Gunakan Docker di VPS (panduan di bawah) atau PaaS yang mendukung Docker
+(Render/Railway/Fly.io) dengan MySQL terkelola.
+
+## 0.1 GitHub
+Repositori ini belum memiliki remote. Untuk mengunggah:
+```bash
+git remote add origin git@github.com:<akun>/<repo>.git
+git branch -M main
+git push -u origin main
+```
+CI di `.github/workflows/ci.yml` menjalankan tes SQLite + MySQL, build aset, Pint,
+dan build image Docker pada setiap push/PR. Kredensial/URL repo harus diberikan
+pemilik (tidak ada token/SSH GitHub di lingkungan kerja ini).
 
 Target: https://kdmp-mangunrekso.id — server Linux (Ubuntu 24.04 LTS disarankan).
 
@@ -9,7 +32,38 @@ Target: https://kdmp-mangunrekso.id — server Linux (Ubuntu 24.04 LTS disaranka
 Nginx, PHP-FPM ≥ 8.2 (ekstensi: bcmath, intl, mbstring, mysql, xml, zip, gd, curl),
 MySQL 8 / MariaDB ≥ 10.6, Composer, Node (untuk build aset), Supervisor, Certbot.
 
-## 2. Struktur & izin
+## 1b. Docker (disarankan)
+```bash
+cp .env.production.example .env
+# isi: APP_KEY (php artisan key:generate), DB_PASSWORD, DB_ROOT_PASSWORD,
+#      KDMP_IDENTITY_HMAC_KEY (php artisan kdmp:identity-key), MAIL_*
+docker compose -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.prod.yml exec app php artisan kdmp:create-super-admin
+```
+
+Container `app` menjalankan Nginx + PHP-FPM (port 8080), `queue` menjalankan
+`queue:work` (OCR/backup), `scheduler` menjalankan `schedule:work` (backup harian 02:15).
+Migrasi otomatis (`AUTO_MIGRATE=1`) berjalan saat app start.
+Volume `appstorage` menyimpan dokumen privat + backup; volume `dbdata` menyimpan MySQL.
+
+Letakkan TLS di reverse proxy host (Caddy/Nginx) ke `127.0.0.1:8080` dan set
+`TRUSTED_PROXIES` ke IP proxy (mis. `TRUSTED_PROXIES=*` untuk proxy internal),
+`APP_URL=https://...`, serta `SESSION_SECURE_COOKIE=true`.
+
+Pembaruan:
+```bash
+git pull
+docker compose -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.prod.yml exec app php artisan migrate --force
+docker compose -f docker-compose.prod.yml exec app php artisan optimize
+docker compose -f docker-compose.prod.yml restart queue scheduler
+```
+
+PaaS berbasis Docker (Render/Railway/Fly): gunakan Dockerfile yang sama, MySQL
+terkelola, satu service web + satu worker (`php artisan queue:work`) + cron
+(`php artisan schedule:run` setiap menit). **Jangan** gunakan runtime statis Vercel.
+
+## 2. Struktur & izin (VPS tanpa Docker)
 ```bash
 sudo mkdir -p /var/www/kdmp && sudo chown deploy:www-data /var/www/kdmp
 git clone <repo> /var/www/kdmp/current && cd /var/www/kdmp/current

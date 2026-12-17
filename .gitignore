@@ -26,3 +26,6 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# contoh konfigurasi produksi (bukan rahasia)
+!.env.production.example

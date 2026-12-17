@@ -130,6 +130,12 @@ php tests/Concurrency/lpg_distribution_concurrency.php  # MySQL: 1 distribusi be
 php tests/Concurrency/fertilizer_redemption_concurrency.php # MySQL: 1 penebusan berhasil
 ```
 
+## CI
+`.github/workflows/ci.yml` menjalankan:
+- `php artisan test` (SQLite in-memory) dan `vendor/bin/phpunit` dengan MySQL 8.4,
+- `npm ci && npm run build`, `vendor/bin/pint --test`,
+- `docker build` image produksi.
+
 ## Rencana tes per tahap
 Mengikuti MASTER PROMPT §16: minimarket (stok tidak negatif, retur), LPG
 (duplikasi KK, kuota server-side, transaksi ganda ditolak), pupuk (melebihi

@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
 
+        $middleware->trustProxies(at: array_map('trim', explode(',', (string) env('TRUSTED_PROXIES', '127.0.0.1'))));
+
         $middleware->redirectTo(
             guests: fn () => route('portal.login'),
             users: fn () => route('portal.account'),

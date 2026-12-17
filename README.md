@@ -78,6 +78,14 @@ Seluruh 130 tes lulus di SQLite dan MySQL (130 tes, 453 assertion), termasuk uji
 stok/kuota/alokasi di MySQL. Risiko yang masih terbuka dan perlu tindakan sebelum produksi
 tercatat di [SECURITY.md](SECURITY.md) §6 (CSP nonce, 2FA staf, kebijakan retensi data).
 
+## Produksi (Docker)
+```bash
+cp .env.production.example .env   # isi APP_KEY, DB_PASSWORD, HMAC, mail
+docker compose -f docker-compose.prod.yml up -d --build
+docker compose -f docker-compose.prod.yml exec app php artisan kdmp:create-super-admin
+```
+Panduan lengkap + GitHub Actions: [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## Dokumentasi
 
 - [CLAUDE.md](CLAUDE.md) — aturan kerja untuk Claude Code

@@ -45,6 +45,17 @@ Format mengikuti Keep a Changelog. Tanggal dalam WIB.
   dijalankan ulang; ditambah tes perbedaan hak akses tiap akun demo.
 - Tes: 130 (453 assertion).
 
+### Deployment
+- `Dockerfile` produksi (PHP 8.4-FPM + Nginx + Tesseract lokal, aset Vite dibangun multi-stage),
+  `docker-compose.prod.yml` (app, queue, scheduler, MySQL, volume storage/backup), entrypoint
+  dengan migrasi/cache otomatis, healthcheck `/up`.
+- `.env.production.example`, `.dockerignore`, `TRUSTED_PROXIES` untuk reverse proxy TLS.
+- GitHub Actions CI: tes SQLite + MySQL 8.4, build aset, Pint, build image Docker.
+- DEPLOYMENT.md: Vercel dinyatakan tidak didukung (PHP/queue/storage/OCR) dan panduan
+  Docker VPS/Render/Railway + langkah push GitHub.
+- Catatan: image belum di-build di mesin ini karena Docker daemon tidak tersedia;
+  validasi `docker compose config` lulus dan build akan dijalankan CI.
+
 ### Risiko tersisa (jujur)
 - CSP panel masih mengizinkan inline/eval (kebutuhan Filament/Livewire); halaman publik sudah ketat.
 - Belum ada 2FA staf dan uji penetrasi pihak ketiga.
