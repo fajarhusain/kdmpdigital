@@ -117,13 +117,14 @@ Konkurensi penebusan: `tests/Concurrency/fertilizer_redemption_concurrency.php` 
 | Security/AuditUrlTest (1) | URL audit log tidak memuat query string (NIK/token) |
 | PortalTest (10) | Termasuk registrasi wajib persetujuan PDP |
 | Portal/PasswordResetTest (3) | Alur lupa/reset password portal berfungsi; password pendek ditolak; halaman reset panel tersedia |
+| Core/DemoSeederTest (6) | 7 akun demo punya role & password benar; Super Admin/Admin/Kasir/Masyarakat berbeda hak akses; seeder idempoten (stok & distribusi tidak ganda) |
 | Operations/BackupRestoreTest (2) | Backup terenkripsi (tidak terbaca plaintext), restore mengembalikan isi database, restore wajib `--force` |
 
 Verifikasi menyeluruh:
 
 ```bash
-php artisan test                                        # 124 lulus (SQLite)
-DB_CONNECTION=mysql DB_DATABASE=kdmp_test php vendor/bin/phpunit   # 124 lulus (MySQL)
+php artisan test                                        # 130 lulus (SQLite)
+DB_CONNECTION=mysql DB_DATABASE=kdmp_test php vendor/bin/phpunit   # 130 lulus (MySQL)
 php tests/Concurrency/sale_concurrency.php              # MySQL: 1 penjualan berhasil
 php tests/Concurrency/lpg_distribution_concurrency.php  # MySQL: 1 distribusi berhasil
 php tests/Concurrency/fertilizer_redemption_concurrency.php # MySQL: 1 penebusan berhasil

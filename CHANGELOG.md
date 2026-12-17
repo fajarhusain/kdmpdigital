@@ -36,6 +36,15 @@ Format mengikuti Keep a Changelog. Tanggal dalam WIB.
   rate limit 3 permintaan/5 menit), password lama diganti dan token dihapus.
 - Tes menjadi 124 (418 assertion).
 
+### Diperbaiki (umpan balik pemilik)
+- `DemoSeeder` kini membuat 7 akun demo dengan role berbeda (Super Admin, Admin Koperasi,
+  Verifikator, Petugas LPG, Petugas Pupuk, Kasir, Masyarakat) dan password dari
+  `KDMP_DEMO_PASSWORD` (atau acak yang dicetak sekali). Sebelumnya akun demo hanya
+  admin_koperasi + kasir dan memakai password bawaan factory yang tidak terdokumentasi.
+- Seeder demo idempoten: stok tidak bertambah dan distribusi LPG tidak terulang saat
+  dijalankan ulang; ditambah tes perbedaan hak akses tiap akun demo.
+- Tes: 130 (453 assertion).
+
 ### Risiko tersisa (jujur)
 - CSP panel masih mengizinkan inline/eval (kebutuhan Filament/Livewire); halaman publik sudah ketat.
 - Belum ada 2FA staf dan uji penetrasi pihak ketiga.

@@ -45,8 +45,20 @@ Data demo berlabel **SIMULASI** (jangan di produksi):
 
 ```bash
 php artisan migrate:fresh --seed
-php artisan db:seed --class=DemoSeeder
+KDMP_DEMO_PASSWORD='pilih-password-demo-anda' php artisan db:seed --class=DemoSeeder
 ```
+
+Akun demo (semua memakai `KDMP_DEMO_PASSWORD`; tanpa env, password acak dicetak sekali):
+
+| Email | Role | Yang terlihat |
+|---|---|---|
+| demo.superadmin@example.test | Super Admin | Semua menu, audit log, pengaturan |
+| demo.admin@example.test | Admin Koperasi | Pengguna, warga, LPG, laporan; **tanpa** audit log |
+| demo.verifikator@example.test | Petugas Verifikasi | Verifikasi warga, registrasi LPG, alokasi |
+| demo.lpg@example.test | Petugas LPG | Registrasi, distribusi, stok LPG |
+| demo.pupuk@example.test | Petugas Pupuk | Petani, alokasi, penebusan |
+| demo.kasir@example.test | Kasir Minimarket | POS & penjualan saja |
+| demo.warga@example.test | Masyarakat | Portal saja (tidak bisa masuk `/admin`) |
 
 Akun staf dibuat tanpa password bawaan:
 
@@ -62,7 +74,7 @@ php artisan kdmp:restore backups/<berkas>.enc --force
 ```
 
 ## Catatan penyelesaian Tahap 10
-Seluruh 124 tes lulus di SQLite dan MySQL (124 tes, 418 assertion), termasuk uji konkurensi
+Seluruh 130 tes lulus di SQLite dan MySQL (130 tes, 453 assertion), termasuk uji konkurensi
 stok/kuota/alokasi di MySQL. Risiko yang masih terbuka dan perlu tindakan sebelum produksi
 tercatat di [SECURITY.md](SECURITY.md) §6 (CSP nonce, 2FA staf, kebijakan retensi data).
 
